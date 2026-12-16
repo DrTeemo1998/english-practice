@@ -17,7 +17,7 @@ trong 10.000 câu được đánh dấu riêng (bản Markdown: [GRAMMAR.md](GRA
 App còn có chế độ **🇨🇳 Tiếng Trung** song song: cùng 10.000 câu ở dạng
 chữ giản thể + pinyin (gõ pinyin không dấu thanh hoặc gõ thẳng chữ Hán
 đều được chấm), phát âm zh-CN, tiến độ lưu riêng, **từ điển 204 từ xếp
-theo pinyin kèm cấp HSK** và **36 chủ điểm ngữ pháp HSK 1–6**
+theo pinyin kèm cấp HSK** và **72 chủ điểm ngữ pháp HSK 1–6 (12 chủ điểm mỗi cấp)**
 (bản Markdown: [CHINESE.md](CHINESE.md)). Tiến độ lưu
 ngay trên thiết bị bằng `localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
 

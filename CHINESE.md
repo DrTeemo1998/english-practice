@@ -1,6 +1,6 @@
 # Tiếng Trung giản thể: từ điển & ngữ pháp HSK
 
-Chế độ tiếng Trung của app luyện cùng **10.000 câu** như tiếng Anh (chữ giản thể + pinyin, gõ pinyin hoặc chữ Hán đều được chấm), với từ điển **204 từ** xếp theo pinyin và **36 chủ điểm ngữ pháp HSK 1–6**.
+Chế độ tiếng Trung của app luyện cùng **10.000 câu** như tiếng Anh (chữ giản thể + pinyin, gõ pinyin hoặc chữ Hán đều được chấm), với từ điển **204 từ** xếp theo pinyin và **72 chủ điểm ngữ pháp HSK 1–6**.
 
 File này được tạo tự động bằng `tools/build_chinese.py` từ dữ liệu trong `index.html`; trong app, chuyển sang **🇨🇳 Tiếng Trung** rồi chạm **Từ điển HSK** hoặc **Ngữ pháp HSK**.
 
@@ -217,7 +217,7 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 
 ## Ngữ pháp HSK 1–6
 
-### HSK1 (8 chủ điểm)
+### HSK1 (12 chủ điểm)
 
 #### Câu với 是 (shì): là · *Mở rộng*
 
@@ -275,7 +275,35 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Ví dụ:** 我同事喜欢打包旅行行李。 (Wǒ tóngshì xǐhuan dǎbāo lǚxíng xíngli.) — Đồng nghiệp tôi thích đóng gói hành lý.
 - **Lưu ý:** Sau các từ này động từ giữ nguyên dạng, tiếng Trung không chia động từ theo ngôi/thì.
 
-### HSK2 (8 chủ điểm)
+#### Số đếm, ngày tháng & giờ giấc · *Mở rộng*
+
+- **Công thức:** số + 点/分 · 月 + 日/号 · 星期 + số
+- **Cách dùng:** Đếm số dùng 二 (èr) nhưng trước lượng từ dùng 两 (liǎng): 两个人. Giờ: 三点半 (3 giờ rưỡi), 差五分四点 (4 giờ kém 5). Ngày tháng viết từ lớn đến nhỏ: 2026年12月16日.
+- **Ví dụ:** 现在三点半。 (Xiànzài sān diǎn bàn.) — Bây giờ là ba giờ rưỡi.
+- **Lưu ý:** Số 2 đọc là 两 trước lượng từ (两杯咖啡) nhưng là 二 trong số đếm/số điện thoại.
+
+#### Có / không có: 有 (yǒu) & 没有 · *Có trong 10.000 câu*
+
+- **Công thức:** Chủ ngữ + 有 + tân ngữ · phủ định: 没有
+- **Cách dùng:** 有 nghĩa là 'có' (sở hữu hoặc tồn tại). Phủ định của 有 luôn là 没有, không bao giờ dùng 不有. Câu hỏi: 你有…吗?
+- **Ví dụ:** 我没有时间。 (Wǒ méiyǒu shíjiān.) — Tôi không có thời gian.
+- **Lưu ý:** Không nói 不有. Đây là cặp phủ định đặc biệt duy nhất phải nhớ ở HSK1.
+
+#### Tính từ làm vị ngữ & 很 (hěn) · *Có trong 10.000 câu*
+
+- **Công thức:** Chủ ngữ + 很 + tính từ
+- **Cách dùng:** Tính từ tiếng Trung tự làm vị ngữ, không cần 是. Thường thêm 很 (rất) cho câu tự nhiên dù nghĩa không nhấn mạnh 'rất'. So sánh ngầm khi bỏ 很.
+- **Ví dụ:** 今天很热。 (Jīntiān hěn rè.) — Hôm nay nóng.
+- **Lưu ý:** Không nói 今天是热. Chỉ dùng 是 trước danh từ.
+
+#### Chỉ định 这/那 (zhè/nà) & câu hỏi 哪/谁/什么 · *Mở rộng*
+
+- **Công thức:** 这/那 + lượng từ + danh từ
+- **Cách dùng:** 这 = này, 那 = kia/đó. Hỏi: 哪 (nào), 谁 (ai), 什么 (gì), 哪里 (ở đâu), 什么时候 (khi nào). Từ để hỏi đứng đúng vị trí của đáp án.
+- **Ví dụ:** 这是谁的书？ (Zhè shì shéi de shū?) — Đây là sách của ai?
+- **Lưu ý:** Trật tự từ trong câu hỏi giống câu khẳng định, không đảo như tiếng Anh.
+
+### HSK2 (12 chủ điểm)
 
 #### Đang diễn ra: 在 / 正在 + động từ (+呢) · *Có trong 10.000 câu*
 
@@ -333,7 +361,35 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Ví dụ:** 今天天气晴朗而且很凉快。 (Jīntiān tiānqì qínglǎng érqiě hěn liángkuai.) — Hôm nay trời nắng đẹp và rất mát mẻ.
 - **Lưu ý:** Phân biệt 了 sau động từ (hoàn thành) và 了 cuối câu (thay đổi).
 
-### HSK3 (8 chủ điểm)
+#### Đã từng / chưa từng: 过 & 没…过 · *Mở rộng*
+
+- **Công thức:** Động từ + 过 · 没 + động từ + 过
+- **Cách dùng:** 过 sau động từ chỉ kinh nghiệm đã trải qua ít nhất một lần. Phủ định: 没…过 = chưa từng. Khác 了 (hoàn thành một việc cụ thể).
+- **Ví dụ:** 我去过中国。 (Wǒ qùguo Zhōngguó.) — Tôi đã từng đi Trung Quốc.
+- **Lưu ý:** 没去过 = chưa từng đi; 没去 = đã không đi (lần đó).
+
+#### Sắp xảy ra: 要…了 / 快…了 / 就要…了 · *Mở rộng*
+
+- **Công thức:** 要/快/就要 + động từ + 了
+- **Cách dùng:** Ba cấu trúc báo việc sắp xảy ra: 要…了, 快…了, 就要…了. Có thời gian cụ thể thì dùng 就要…了.
+- **Ví dụ:** 飞机就要起飞了。 (Fēijī jiùyào qǐfēi le.) — Máy bay sắp cất cánh rồi.
+- **Lưu ý:** 快…了 không đi với thời gian cụ thể; 就要…了 thì được.
+
+#### Từ… đến…: 从…到… (cóng…dào…) · *Mở rộng*
+
+- **Công thức:** 从 + điểm bắt đầu + 到 + điểm kết thúc
+- **Cách dùng:** Dùng cho cả không gian (từ nhà đến trường) và thời gian (từ 9 giờ đến 11 giờ). Cụm 从…到… đứng trước động từ.
+- **Ví dụ:** 从我家到学校很远。 (Cóng wǒ jiā dào xuéxiào hěn yuǎn.) — Từ nhà tôi đến trường rất xa.
+- **Lưu ý:** Đừng đảo thành 到…从…; luôn 从 trước, 到 sau.
+
+#### Hỏi ý kiến & đề nghị: 吧 (ba) / 好吗 / 怎么样 · *Mở rộng*
+
+- **Công thức:** Câu + 吧 · …好吗？ · …怎么样？
+- **Cách dùng:** 吧 cuối câu biến câu thành đề nghị nhẹ nhàng. 好吗 hỏi 'được không?', 怎么样 hỏi 'thế nào/thấy sao?'.
+- **Ví dụ:** 我们一起去吧。 (Wǒmen yìqǐ qù ba.) — Chúng ta cùng đi nhé.
+- **Lưu ý:** 吧 là trợ từ ngữ khí, không dịch riêng thành một từ.
+
+### HSK3 (12 chủ điểm)
 
 #### Bổ ngữ kết quả (完、好、到、下、见) · *Có trong 10.000 câu*
 
@@ -391,7 +447,35 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Ví dụ:** 我哥哥今天早上整齐地打扫了卧室。 (Wǒ gēge jīntiān zǎoshang zhěngqí de dǎsǎo le wòshì.) — Sáng nay anh trai tôi đã dọn phòng ngủ gọn gàng.
 - **Lưu ý:** Nói 他跑得很快 (đắc), không viết 地 ở vị trí này.
 
-### HSK4 (6 chủ điểm)
+#### Bổ ngữ trình độ: động từ + 得 + tính từ · *Mở rộng*
+
+- **Công thức:** V + 得 + 很/非常 + tính từ
+- **Cách dùng:** Đánh giá mức độ/kết quả của hành động: 说得很好 (nói rất tốt). Có tân ngữ thì lặp động từ: 他说中文说得很好.
+- **Ví dụ:** 她唱歌唱得很好。 (Tā chàngē chàng de hěn hǎo.) — Cô ấy hát rất hay.
+- **Lưu ý:** 得 ở đây đọc nhẹ 'de', khác 的 và 地 dù cùng đọc de.
+
+#### Câu hỏi lựa chọn: 还是 (háishi) & A不A · *Mở rộng*
+
+- **Công thức:** A 还是 B？ · V不V？
+- **Cách dùng:** 还是 dùng trong câu hỏi lựa chọn 'hay là'. 或者 dùng trong câu khẳng định. Dạng A不A: 你去不去？ (bạn đi không?).
+- **Ví dụ:** 你喝茶还是咖啡？ (Nǐ hē chá háishi kāfēi?) — Bạn uống trà hay cà phê?
+- **Lưu ý:** Không dùng 或者 trong câu hỏi lựa chọn.
+
+#### Càng… càng… & vừa… vừa…: 又…又… / 一边…一边… · *Mở rộng*
+
+- **Công thức:** 又 + tính từ + 又 + tính từ · 一边 V 一边 V
+- **Cách dùng:** 又…又… nối hai tính chất cùng lúc. 一边…一边… nối hai hành động đồng thời: 一边听音乐一边工作.
+- **Ví dụ:** 这个房间又大又干净。 (Zhège fángjiān yòu dà yòu gānjìng.) — Phòng này vừa rộng vừa sạch.
+- **Lưu ý:** 又…又… dùng cho tính từ; 一边…一边… dùng cho động từ.
+
+#### Trước/sau khi: …以前 / …以后 & …的时候 · *Có trong 10.000 câu*
+
+- **Công thức:** V + 以前/以后 · V + 的时候
+- **Cách dùng:** 以前 = trước khi, 以后 = sau khi, 的时候 = khi/lúc. Cả cụm đứng đầu câu hoặc sau chủ ngữ, trước động từ chính.
+- **Ví dụ:** 下雨的时候我带伞。 (Xiàyǔ de shíhou wǒ dài sǎn.) — Khi trời mưa tôi mang ô.
+- **Lưu ý:** Thời gian trong tiếng Trung luôn đứng trước động từ chính.
+
+### HSK4 (12 chủ điểm)
 
 #### Câu chữ 把 nâng cao · *Mở rộng*
 
@@ -435,7 +519,49 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Ví dụ:** 只要每天练习, 就能学好口语。 (Zhǐyào měitiān liànxí, jiù néng xué hǎo kǒuyǔ.) — Chỉ cần luyện mỗi ngày là học tốt khẩu ngữ.
 - **Lưu ý:** 才 nhấn mạnh kết quả chỉ đến khi đủ điều kiện.
 
-### HSK5 (3 chủ điểm)
+#### Câu tồn hiện: nơi chốn + V + 着/了 + vật · *Mở rộng*
+
+- **Công thức:** Nơi chốn + động từ + 着/了 + danh từ
+- **Cách dùng:** Miêu tả sự tồn tại ở một nơi: 桌子上放着一本书 (trên bàn đặt một quyển sách). 着 chỉ trạng thái duy trì, 了 chỉ sự xuất hiện.
+- **Ví dụ:** 墙上挂着一张照片。 (Qiáng shàng guàzhe yì zhāng zhàopiàn.) — Trên tường treo một tấm ảnh.
+- **Lưu ý:** Chủ ngữ là nơi chốn, không phải người thực hiện.
+
+#### Trạng thái duy trì: động từ + 着 (zhe) · *Mở rộng*
+
+- **Công thức:** V + 着
+- **Cách dùng:** 着 chỉ trạng thái đang duy trì sau hành động: 门开着 (cửa đang mở), 他站着说话 (anh ấy đứng nói). Khác 正在 (đang thực hiện).
+- **Ví dụ:** 门开着。 (Mén kāizhe.) — Cửa đang mở.
+- **Lưu ý:** 着 nhấn trạng thái kết quả, 正在 nhấn quá trình đang diễn ra.
+
+#### So sánh ngang bằng & kém hơn: 跟…一样 / 没有…那么 · *Mở rộng*
+
+- **Công thức:** A 跟 B 一样 + tính từ · A 没有 B 那么 + tính từ
+- **Cách dùng:** 跟…一样 = giống như, bằng. 没有…那么 = không bằng/không… như. Phủ định của 比 là 没有.
+- **Ví dụ:** 我跟他一样高。 (Wǒ gēn tā yíyàng gāo.) — Tôi cao bằng anh ấy.
+- **Lưu ý:** Không nói 我比他不高; dùng 我没有他高.
+
+#### Dù… vẫn…: 尽管…还是… & 哪怕…也… · *Mở rộng*
+
+- **Công thức:** 尽管 A, 还是 B · 哪怕 A, 也 B
+- **Cách dùng:** 尽管…还是… = mặc dù… vẫn… (sự thật). 哪怕…也… = dù cho… cũng… (giả định cực đoan).
+- **Ví dụ:** 尽管很累，他还是坚持工作。 (Jǐnguǎn hěn lèi, tā háishi jiānchí gōngzuò.) — Mặc dù mệt, anh ấy vẫn kiên trì làm việc.
+- **Lưu ý:** 尽管 đi với 还是/可是; 哪怕 đi với 也/都.
+
+#### Chỉ cần… là… & bất kể: 凡是…都… · *Mở rộng*
+
+- **Công thức:** 凡是 + điều kiện, 都 + kết quả
+- **Cách dùng:** 凡是…都… = hễ/phàm là… đều…: 凡是学生都要参加 (hễ là học sinh đều phải tham gia).
+- **Ví dụ:** 凡是来的人都很高兴。 (Fánshì lái de rén dōu hěn gāoxìng.) — Ai đến cũng đều vui.
+- **Lưu ý:** Vế sau gần như luôn có 都.
+
+#### Nhờ / bị sai khiến: 让/叫/请 + người + động từ · *Mở rộng*
+
+- **Công thức:** 让/叫/请 + tân ngữ + động từ
+- **Cách dùng:** Câu kiêm ngữ sai khiến: 老师让我回答 (thầy bảo tôi trả lời). 请 lịch sự hơn 让/叫.
+- **Ví dụ:** 妈妈让我买菜。 (Māma ràng wǒ mǎi cài.) — Mẹ bảo tôi đi mua rau.
+- **Lưu ý:** Người ở giữa vừa là tân ngữ của 让 vừa là chủ ngữ của động từ sau.
+
+### HSK5 (12 chủ điểm)
 
 #### Cấu trúc 是…的 (nhấn mạnh) · *Mở rộng*
 
@@ -458,7 +584,70 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Ví dụ:** 我不得不更新软件。 (Wǒ bùdébù gēngxīn ruǎnjiàn.) — Tôi buộc phải cập nhật phần mềm.
 - **Lưu ý:** 不得不 mang sắc thái bất đắc dĩ hơn 必须.
 
-### HSK6 (3 chủ điểm)
+#### Thậm chí: 甚至 (shènzhì) · *Mở rộng*
+
+- **Công thức:** …甚至 + thành phần nhấn mạnh
+- **Cách dùng:** 甚至 = thậm chí, đưa ra ví dụ cực đoan để nhấn mạnh: 他甚至没吃早饭 (anh ấy thậm chí chưa ăn sáng).
+- **Ví dụ:** 他甚至不会说中文。 (Tā shènzhì bú huì shuō Zhōngwén.) — Anh ấy thậm chí không biết nói tiếng Trung.
+- **Lưu ý:** 甚至 thường đứng trước động từ/cụm được nhấn mạnh.
+
+#### Miễn là / dù sao: 反正 (fǎnzhèng) · *Mở rộng*
+
+- **Công thức:** 反正 + kết luận không đổi
+- **Cách dùng:** 反正 = dù sao đi nữa, kết luận không thay đổi bất kể điều kiện: 反正我不去 (dù sao tôi cũng không đi).
+- **Ví dụ:** 反正时间还早，我们慢慢走吧。 (Fǎnzhèng shíjiān hái zǎo, wǒmen mànman zǒu ba.) — Dù sao còn sớm, chúng ta đi chậm thôi.
+- **Lưu ý:** 反正 đứng đầu vế kết luận.
+
+#### Do đó / vì vậy: 因此 (yīncǐ) & 因而 · *Có trong 10.000 câu*
+
+- **Công thức:** Nguyên nhân, 因此 + kết quả
+- **Cách dùng:** 因此 trang trọng hơn 所以, thường dùng trong văn viết: 他病了，因此没来 (anh ấy ốm, vì vậy không đến).
+- **Ví dụ:** 天气不好，因此航班延误了。 (Tiānqì bù hǎo, yīncǐ hángbān yánwù le.) — Thời tiết xấu, vì vậy chuyến bay bị hoãn.
+- **Lưu ý:** 因此 không đi cặp với 因为 trong cùng câu như 因为…所以….
+
+#### Không những không… mà còn: 不但不…反而… · *Mở rộng*
+
+- **Công thức:** 不但不 A, 反而 B
+- **Cách dùng:** Nhấn mạnh kết quả ngược kỳ vọng: 雨不但没停，反而更大了 (mưa không những không tạnh mà còn to hơn).
+- **Ví dụ:** 他不但不生气，反而笑了。 (Tā búdàn bù shēngqì, fǎn'ér xiào le.) — Anh ấy không những không giận mà còn cười.
+- **Lưu ý:** 反而 luôn báo kết quả trái ngược với dự đoán.
+
+#### Một khi… thì: 一旦…就… (yídàn) · *Mở rộng*
+
+- **Công thức:** 一旦 + điều kiện, 就 + kết quả
+- **Cách dùng:** 一旦 = một khi/một khi đã: 一旦决定，就不要改 (một khi đã quyết thì đừng đổi).
+- **Ví dụ:** 一旦开始，就要坚持。 (Yídàn kāishǐ, jiù yào jiānchí.) — Một khi đã bắt đầu thì phải kiên trì.
+- **Lưu ý:** 一旦 mang sắc thái cảnh báo/nhấn mạnh hơn 如果.
+
+#### Thay vì: 而不是 (ér bú shì) · *Mở rộng*
+
+- **Công thức:** A, 而不是 B
+- **Cách dùng:** 而不是 = chứ không phải: 我想喝茶，而不是咖啡 (tôi muốn uống trà chứ không phải cà phê).
+- **Ví dụ:** 这是我的书，而不是你的。 (Zhè shì wǒ de shū, ér bú shì nǐ de.) — Đây là sách của tôi chứ không phải của bạn.
+- **Lưu ý:** 而不是 đứng trước thành phần bị phủ định.
+
+#### Dù thế nào cũng: 无论如何 / 不管怎样 · *Mở rộng*
+
+- **Công thức:** 无论如何 + kết luận
+- **Cách dùng:** 无论如何 = dù thế nào đi nữa: 无论如何我都要去 (dù thế nào tôi cũng phải đi).
+- **Ví dụ:** 无论如何，请你帮我。 (Wúlùn rúhé, qǐng nǐ bāng wǒ.) — Dù thế nào cũng xin bạn giúp tôi.
+- **Lưu ý:** Thường đi với 都/也 ở vế sau.
+
+#### So với… thì: 相比之下 / 与…相比 · *Mở rộng*
+
+- **Công thức:** 与 A 相比, B…
+- **Cách dùng:** 与…相比 = so với…: 与去年相比，今年更热 (so với năm ngoái, năm nay nóng hơn).
+- **Ví dụ:** 与他相比，我经验少。 (Yǔ tā xiāngbǐ, wǒ jīngyàn shǎo.) — So với anh ấy, kinh nghiệm của tôi ít hơn.
+- **Lưu ý:** Cấu trúc văn viết, trang trọng hơn 比.
+
+#### Đáng lẽ / vốn dĩ: 本来 (běnlái) · *Mở rộng*
+
+- **Công thức:** 本来 + tình huống gốc, 但是…
+- **Cách dùng:** 本来 = vốn dĩ/đáng lẽ: 我本来想去，但是下雨了 (tôi vốn định đi nhưng trời mưa).
+- **Ví dụ:** 我本来不想去。 (Wǒ běnlái bù xiǎng qù.) — Tôi vốn không định đi.
+- **Lưu ý:** 本来 thường mở đầu cho sự thay đổi kế hoạch.
+
+### HSK6 (12 chủ điểm)
 
 #### Câu kiêm ngữ & liên động · *Có trong 10.000 câu*
 
@@ -480,3 +669,66 @@ Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 - **Cách dùng:** Văn viết trang trọng dùng danh từ trừu tượng và động từ hình thức.
 - **Ví dụ:** 数据的备份很重要。 (Shùjù de bèifèn hěn zhòngyào.) — Việc sao lưu dữ liệu rất quan trọng.
 - **Lưu ý:** Lạm dụng 进行/加以 làm câu nặng; văn nói ưu tiên động từ trực tiếp.
+
+#### Nhờ vào / dựa vào: 凭借 / 依靠 (píngjiè) · *Mở rộng*
+
+- **Công thức:** 凭借 + điều kiện, + kết quả
+- **Cách dùng:** 凭借 = nhờ vào/dựa vào (văn viết): 凭借努力，他成功了 (nhờ nỗ lực, anh ấy thành công).
+- **Ví dụ:** 凭借经验，他解决了问题。 (Píngjiè jīngyàn, tā jiějué le wèntí.) — Nhờ kinh nghiệm, anh ấy giải quyết được vấn đề.
+- **Lưu ý:** 凭借 trang trọng hơn 靠 (kào) trong khẩu ngữ.
+
+#### Không thể không / đành phải: 不得已 & 只好 · *Có trong 10.000 câu*
+
+- **Công thức:** 只好 + động từ
+- **Cách dùng:** 只好 = đành phải (không còn lựa chọn): 没车了，我只好走路 (hết xe rồi, tôi đành đi bộ).
+- **Ví dụ:** 他只好放弃。 (Tā zhǐhǎo fàngqì.) — Anh ấy đành bỏ cuộc.
+- **Lưu ý:** 只好 mang sắc thái bất đắc dĩ, khác 必须 (bắt buộc).
+
+#### Coi như / xem như: 算是 / 当作 · *Mở rộng*
+
+- **Công thức:** 把 A 当作 B · 算是 + đánh giá
+- **Cách dùng:** 把…当作… = coi… như…: 他把我当作朋友 (anh ấy coi tôi như bạn). 算是 = coi như là.
+- **Ví dụ:** 他把公司当作自己的家。 (Tā bǎ gōngsī dàngzuò zìjǐ de jiā.) — Anh ấy coi công ty như nhà của mình.
+- **Lưu ý:** 当作 thường đi với 把.
+
+#### Bất luận / không kể: 不论…都… & 甭管 · *Mở rộng*
+
+- **Công thức:** 不论 + điều kiện, 都 + kết quả
+- **Cách dùng:** 不论…都… = bất luận… đều…, trang trọng hơn 不管…都…: 不论多难，都要坚持.
+- **Ví dụ:** 不论结果如何，我都接受。 (Búlùn jiéguǒ rúhé, wǒ dōu jiēshòu.) — Bất luận kết quả thế nào, tôi đều chấp nhận.
+- **Lưu ý:** Không dùng 不论 trong khẩu ngữ hằng ngày.
+
+#### Hễ… là: 每逢…都… & 动不动就… · *Mở rộng*
+
+- **Công thức:** 每逢 + dịp, 都… · 动不动就 + thói quen xấu
+- **Cách dùng:** 每逢 = mỗi khi đến dịp: 每逢过年，他都回家. 动不动就 = hễ tí là (chê): 动不动就生气.
+- **Ví dụ:** 每逢周末，他都去爬山。 (Měiféng zhōumò, tā dōu qù páshān.) — Mỗi cuối tuần anh ấy đều đi leo núi.
+- **Lưu ý:** 动不动就 mang sắc thái phê bình.
+
+#### Thà… còn hơn (văn viết): 与其…毋宁… · *Mở rộng*
+
+- **Công thức:** 与其 A, 毋宁 B
+- **Cách dùng:** Dạng văn viết của 与其…不如…: 与其等待，毋宁行动 (thà hành động còn hơn chờ đợi).
+- **Ví dụ:** 与其抱怨，毋宁改变。 (Yǔqí bàoyuàn, wúnìng gǎibiàn.) — Thà thay đổi còn hơn than phiền.
+- **Lưu ý:** 毋宁 chỉ gặp trong văn viết trang trọng.
+
+#### Không gì bằng: 莫过于 / 无非是 · *Mở rộng*
+
+- **Công thức:** 莫过于 + điều nhất · 无非是 + bản chất
+- **Cách dùng:** 莫过于 = không gì hơn: 最大的快乐莫过于帮助别人. 无非是 = chẳng qua là.
+- **Ví dụ:** 这无非是个借口。 (Zhè wúfēi shì gè jièkǒu.) — Đây chẳng qua là một cái cớ.
+- **Lưu ý:** 无非是 hạ thấp tính nghiêm trọng của sự việc.
+
+#### Nhân tiện / tiện thể: 趁 (chèn) & 顺便 · *Mở rộng*
+
+- **Công thức:** 趁 + cơ hội + động từ · 顺便 + việc kèm
+- **Cách dùng:** 趁 = nhân lúc: 趁热吃 (ăn lúc còn nóng). 顺便 = tiện thể: 顺便买点水果.
+- **Ví dụ:** 趁现在有时间，我们复习一下。 (Chèn xiànzài yǒu shíjiān, wǒmen fùxí yíxià.) — Nhân lúc đang có thời gian, chúng ta ôn lại nhé.
+- **Lưu ý:** 趁 nhấn cơ hội sắp qua; 顺便 nhấn việc làm kèm.
+
+#### Câu đảo ngữ & nhấn mạnh tân ngữ · *Mở rộng*
+
+- **Công thức:** Tân ngữ + chủ ngữ + động từ
+- **Cách dùng:** Đưa tân ngữ lên đầu để nhấn mạnh/chủ đề hóa: 这本书我看过了 (quyển sách này tôi đọc rồi). Rất phổ biến trong khẩu ngữ.
+- **Ví dụ:** 这个问题我们讨论过了。 (Zhège wèntí wǒmen tǎolùn guo le.) — Vấn đề này chúng ta đã thảo luận rồi.
+- **Lưu ý:** Tân ngữ đưa lên đầu phải là thông tin đã biết/xác định.
