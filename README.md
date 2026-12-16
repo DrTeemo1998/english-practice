@@ -14,7 +14,11 @@ hơn/nhất…) kèm trường hợp dùng từng dạng, tra được cả theo
 châu Âu CEFR (chuẩn quốc tế) từ A1 đến C1: công thức, cách dùng, câu ví
 dụ, lưu ý lỗi thường gặp, lọc theo cấp độ và tìm kiếm; chủ điểm nào có
 trong 10.000 câu được đánh dấu riêng (bản Markdown: [GRAMMAR.md](GRAMMAR.md)).
-Tiến độ lưu
+App còn có chế độ **🇨🇳 Tiếng Trung** song song: cùng 10.000 câu ở dạng
+chữ giản thể + pinyin (gõ pinyin không dấu thanh hoặc gõ thẳng chữ Hán
+đều được chấm), phát âm zh-CN, tiến độ lưu riêng, **từ điển 205 từ xếp
+theo pinyin kèm cấp HSK** và **36 chủ điểm ngữ pháp HSK 1–6**
+(bản Markdown: [CHINESE.md](CHINESE.md)). Tiến độ lưu
 ngay trên thiết bị bằng `localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
 
 Đây là một **PWA** (Progressive Web App): cài lên màn hình chính iPhone như
@@ -77,6 +81,8 @@ python3 -m http.server 8000
 | `VOCABULARY.md` | Từ điển A–Z theo chữ cái đầu, kèm dạng chia (tạo tự động) |
 | `GRAMMAR.md` | Ngữ pháp CEFR A1–C1 (tạo tự động) |
 | `tools/build_grammar.py` | Tạo lại `GRAMMAR.md` từ `index.html` |
+| `CHINESE.md` | Từ điển tiếng Trung theo pinyin & ngữ pháp HSK (tạo tự động) |
+| `tools/build_chinese.py` | Tạo lại `CHINESE.md` từ `index.html` |
 | `tools/build_vocabulary.py` | Tạo lại `VOCABULARY.md` từ `index.html` |
 | `manifest.webmanifest` | Khai báo PWA (tên app, biểu tượng, màu nền) |
 | `sw.js` | Service worker: bộ nhớ đệm ngoại tuyến |
