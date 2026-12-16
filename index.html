@@ -208,8 +208,8 @@
       <div class="grid grid-cols-3 gap-2.5">
         <button id="btnVocab" type="button"
           class="py-2.5 px-2 rounded-xl bg-[#ece7dc] hover:bg-[#e2dccf] border border-[#d6cfc2] text-[#433f37] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
-          <span>📚</span>
-          <span>Từ vựng A–Z</span>
+          <span>📕</span>
+          <span>Từ điển A–Z</span>
         </button>
         <button id="btnGrammar" type="button"
           class="py-2.5 px-2 rounded-xl bg-[#ece7dc] hover:bg-[#e2dccf] border border-[#d6cfc2] text-[#433f37] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
@@ -312,23 +312,23 @@
     <div class="bg-[#faf8f3] border border-[#d6cfc2] rounded-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col p-5 sm:p-6 shadow-xl animate-pop">
       <div class="flex items-start justify-between gap-3 mb-3">
         <div>
-          <h2 class="text-lg font-bold text-[#1e2022]">📚 Từ vựng A–Z</h2>
+          <h2 class="text-lg font-bold text-[#1e2022]">📕 Từ điển A–Z</h2>
           <p id="vocabSummary" class="text-xs text-[#6e6a61] mt-0.5"></p>
         </div>
         <button id="btnCloseVocab" type="button" class="w-8 h-8 shrink-0 rounded-full hover:bg-[#ece7dc] flex items-center justify-center text-lg" aria-label="Đóng">✕</button>
       </div>
 
       <div id="vocabLetters" class="flex flex-wrap gap-1 mb-2"></div>
-      <input id="vocabSearchInput" type="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…"
+      <input id="vocabSearchInput" type="search" placeholder="Tra từ, dạng chia (doing, does…) hoặc nghĩa tiếng Việt…"
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
         class="w-full rounded-xl border border-[#cfc8b9] bg-white px-3 py-2 text-sm mb-3" aria-label="Tìm từ vựng" />
 
       <div id="vocabList" class="overflow-y-auto pr-1 space-y-2"></div>
 
       <p class="text-[11px] text-[#8a8478] mt-3">
-        Toàn bộ từ được tổng hợp tự động từ 10.000 câu luyện tập, kèm nghĩa, số lần xuất hiện,
-        câu ví dụ và nút nghe phát âm, sắp xếp theo chữ cái đầu. Chạm một chữ cái
-        ở trên để nhảy tới nhóm đó, chạm 🔊 để nghe từng từ.
+        Từ điển gồm toàn bộ từ trong 10.000 câu luyện tập, sắp xếp theo chữ cái đầu,
+        kèm nghĩa, số lần xuất hiện, câu ví dụ và phát âm. Chạm “Chia từ & khi nào dùng”
+        ở mỗi từ để xem các dạng chia (do/does/doing/did/done…) và trường hợp dùng từng dạng.
       </p>
     </div>
   </div>
@@ -1947,6 +1947,1230 @@
     });
 
 
+
+    // ===== Từ điển: từ loại, chia từ & khi nào dùng từng dạng =====
+    // WORD_INFO: từ -> [từ loại, dạng gốc]; từ không có trong bảng là danh từ.
+    const WORD_INFO = {
+      "arrived": [
+            "động từ",
+            "arrive"
+      ],
+      "back": [
+            "động từ",
+            "back"
+      ],
+      "backed": [
+            "động từ",
+            "back"
+      ],
+      "backing": [
+            "động từ",
+            "back"
+      ],
+      "backs": [
+            "động từ",
+            "back"
+      ],
+      "book": [
+            "động từ",
+            "book"
+      ],
+      "booked": [
+            "động từ",
+            "book"
+      ],
+      "booking": [
+            "động từ",
+            "book"
+      ],
+      "books": [
+            "động từ",
+            "book"
+      ],
+      "bring": [
+            "động từ",
+            "bring"
+      ],
+      "brings": [
+            "động từ",
+            "bring"
+      ],
+      "buy": [
+            "động từ",
+            "buy"
+      ],
+      "buying": [
+            "động từ",
+            "buy"
+      ],
+      "buys": [
+            "động từ",
+            "buy"
+      ],
+      "bought": [
+            "động từ",
+            "buy"
+      ],
+      "call": [
+            "động từ",
+            "call"
+      ],
+      "called": [
+            "động từ",
+            "call"
+      ],
+      "calling": [
+            "động từ",
+            "call"
+      ],
+      "calls": [
+            "động từ",
+            "call"
+      ],
+      "charge": [
+            "động từ",
+            "charge"
+      ],
+      "charged": [
+            "động từ",
+            "charge"
+      ],
+      "charges": [
+            "động từ",
+            "charge"
+      ],
+      "charging": [
+            "động từ",
+            "charge"
+      ],
+      "check": [
+            "động từ",
+            "check"
+      ],
+      "checked": [
+            "động từ",
+            "check"
+      ],
+      "checking": [
+            "động từ",
+            "check"
+      ],
+      "checks": [
+            "động từ",
+            "check"
+      ],
+      "cleaned": [
+            "động từ",
+            "clean"
+      ],
+      "cleaning": [
+            "động từ",
+            "clean"
+      ],
+      "cleans": [
+            "động từ",
+            "clean"
+      ],
+      "compare": [
+            "động từ",
+            "compare"
+      ],
+      "compared": [
+            "động từ",
+            "compare"
+      ],
+      "compares": [
+            "động từ",
+            "compare"
+      ],
+      "comparing": [
+            "động từ",
+            "compare"
+      ],
+      "cook": [
+            "động từ",
+            "cook"
+      ],
+      "cooked": [
+            "động từ",
+            "cook"
+      ],
+      "cooking": [
+            "động từ",
+            "cook"
+      ],
+      "cooks": [
+            "động từ",
+            "cook"
+      ],
+      "delayed": [
+            "động từ",
+            "delay"
+      ],
+      "do": [
+            "động từ",
+            "do"
+      ],
+      "does": [
+            "động từ",
+            "do"
+      ],
+      "did": [
+            "động từ",
+            "do"
+      ],
+      "drink": [
+            "động từ",
+            "drink"
+      ],
+      "drinking": [
+            "động từ",
+            "drink"
+      ],
+      "drinks": [
+            "động từ",
+            "drink"
+      ],
+      "drank": [
+            "động từ",
+            "drink"
+      ],
+      "exercise": [
+            "động từ",
+            "exercise"
+      ],
+      "exercised": [
+            "động từ",
+            "exercise"
+      ],
+      "exercises": [
+            "động từ",
+            "exercise"
+      ],
+      "finish": [
+            "động từ",
+            "finish"
+      ],
+      "finished": [
+            "động từ",
+            "finish"
+      ],
+      "finishes": [
+            "động từ",
+            "finish"
+      ],
+      "finishing": [
+            "động từ",
+            "finish"
+      ],
+      "go": [
+            "động từ",
+            "go"
+      ],
+      "goes": [
+            "động từ",
+            "go"
+      ],
+      "going": [
+            "động từ",
+            "go"
+      ],
+      "went": [
+            "động từ",
+            "go"
+      ],
+      "have": [
+            "động từ",
+            "have"
+      ],
+      "has": [
+            "động từ",
+            "have"
+      ],
+      "had": [
+            "động từ",
+            "have"
+      ],
+      "having": [
+            "động từ",
+            "have"
+      ],
+      "jog": [
+            "động từ",
+            "jog"
+      ],
+      "jogged": [
+            "động từ",
+            "jog"
+      ],
+      "jogging": [
+            "động từ",
+            "jog"
+      ],
+      "jogs": [
+            "động từ",
+            "jog"
+      ],
+      "join": [
+            "động từ",
+            "join"
+      ],
+      "joined": [
+            "động từ",
+            "join"
+      ],
+      "joining": [
+            "động từ",
+            "join"
+      ],
+      "joins": [
+            "động từ",
+            "join"
+      ],
+      "learn": [
+            "động từ",
+            "learn"
+      ],
+      "learned": [
+            "động từ",
+            "learn"
+      ],
+      "learning": [
+            "động từ",
+            "learn"
+      ],
+      "learns": [
+            "động từ",
+            "learn"
+      ],
+      "like": [
+            "động từ",
+            "like"
+      ],
+      "likes": [
+            "động từ",
+            "like"
+      ],
+      "listen": [
+            "động từ",
+            "listen"
+      ],
+      "listened": [
+            "động từ",
+            "listen"
+      ],
+      "listening": [
+            "động từ",
+            "listen"
+      ],
+      "listens": [
+            "động từ",
+            "listen"
+      ],
+      "look": [
+            "động từ",
+            "look"
+      ],
+      "looked": [
+            "động từ",
+            "look"
+      ],
+      "looking": [
+            "động từ",
+            "look"
+      ],
+      "looks": [
+            "động từ",
+            "look"
+      ],
+      "need": [
+            "động từ",
+            "need"
+      ],
+      "needs": [
+            "động từ",
+            "need"
+      ],
+      "order": [
+            "động từ",
+            "order"
+      ],
+      "ordered": [
+            "động từ",
+            "order"
+      ],
+      "ordering": [
+            "động từ",
+            "order"
+      ],
+      "orders": [
+            "động từ",
+            "order"
+      ],
+      "pack": [
+            "động từ",
+            "pack"
+      ],
+      "packed": [
+            "động từ",
+            "pack"
+      ],
+      "packing": [
+            "động từ",
+            "pack"
+      ],
+      "packs": [
+            "động từ",
+            "pack"
+      ],
+      "pay": [
+            "động từ",
+            "pay"
+      ],
+      "paying": [
+            "động từ",
+            "pay"
+      ],
+      "pays": [
+            "động từ",
+            "pay"
+      ],
+      "paid": [
+            "động từ",
+            "pay"
+      ],
+      "plan": [
+            "động từ",
+            "plan"
+      ],
+      "plans": [
+            "động từ",
+            "plan"
+      ],
+      "practice": [
+            "động từ",
+            "practice"
+      ],
+      "practiced": [
+            "động từ",
+            "practice"
+      ],
+      "practices": [
+            "động từ",
+            "practice"
+      ],
+      "practicing": [
+            "động từ",
+            "practice"
+      ],
+      "prepare": [
+            "động từ",
+            "prepare"
+      ],
+      "prepared": [
+            "động từ",
+            "prepare"
+      ],
+      "prepares": [
+            "động từ",
+            "prepare"
+      ],
+      "preparing": [
+            "động từ",
+            "prepare"
+      ],
+      "rains": [
+            "động từ",
+            "rain"
+      ],
+      "read": [
+            "động từ",
+            "read"
+      ],
+      "reading": [
+            "động từ",
+            "read"
+      ],
+      "reads": [
+            "động từ",
+            "read"
+      ],
+      "send": [
+            "động từ",
+            "send"
+      ],
+      "sending": [
+            "động từ",
+            "send"
+      ],
+      "sends": [
+            "động từ",
+            "send"
+      ],
+      "sent": [
+            "động từ",
+            "send"
+      ],
+      "show": [
+            "động từ",
+            "show"
+      ],
+      "start": [
+            "động từ",
+            "start"
+      ],
+      "travel": [
+            "động từ",
+            "travel"
+      ],
+      "try": [
+            "động từ",
+            "try"
+      ],
+      "tried": [
+            "động từ",
+            "try"
+      ],
+      "tries": [
+            "động từ",
+            "try"
+      ],
+      "update": [
+            "động từ",
+            "update"
+      ],
+      "updated": [
+            "động từ",
+            "update"
+      ],
+      "updates": [
+            "động từ",
+            "update"
+      ],
+      "updating": [
+            "động từ",
+            "update"
+      ],
+      "want": [
+            "động từ",
+            "want"
+      ],
+      "wants": [
+            "động từ",
+            "want"
+      ],
+      "watch": [
+            "động từ",
+            "watch"
+      ],
+      "watched": [
+            "động từ",
+            "watch"
+      ],
+      "watches": [
+            "động từ",
+            "watch"
+      ],
+      "watching": [
+            "động từ",
+            "watch"
+      ],
+      "watered": [
+            "động từ",
+            "water"
+      ],
+      "watering": [
+            "động từ",
+            "water"
+      ],
+      "waters": [
+            "động từ",
+            "water"
+      ],
+      "work": [
+            "động từ",
+            "work"
+      ],
+      "write": [
+            "động từ",
+            "write"
+      ],
+      "writes": [
+            "động từ",
+            "write"
+      ],
+      "writing": [
+            "động từ",
+            "write"
+      ],
+      "wrote": [
+            "động từ",
+            "write"
+      ],
+      "am": [
+            "động từ to be",
+            "be"
+      ],
+      "are": [
+            "động từ to be",
+            "be"
+      ],
+      "is": [
+            "động từ to be",
+            "be"
+      ],
+      "was": [
+            "động từ to be",
+            "be"
+      ],
+      "can": [
+            "động từ khuyết thiếu",
+            "can"
+      ],
+      "could": [
+            "động từ khuyết thiếu",
+            "could"
+      ],
+      "should": [
+            "động từ khuyết thiếu",
+            "should"
+      ],
+      "will": [
+            "động từ khuyết thiếu",
+            "will"
+      ],
+      "would": [
+            "động từ khuyết thiếu",
+            "would"
+      ],
+      "don't": [
+            "trợ động từ phủ định",
+            "do"
+      ],
+      "doesn't": [
+            "trợ động từ phủ định",
+            "do"
+      ],
+      "didn't": [
+            "trợ động từ phủ định",
+            "do"
+      ],
+      "bad": [
+            "tính từ",
+            "bad"
+      ],
+      "cheap": [
+            "tính từ",
+            "cheap"
+      ],
+      "clean": [
+            "tính từ",
+            "clean"
+      ],
+      "cool": [
+            "tính từ",
+            "cool"
+      ],
+      "english": [
+            "tính từ",
+            "english"
+      ],
+      "free": [
+            "tính từ",
+            "free"
+      ],
+      "fresh": [
+            "tính từ",
+            "fresh"
+      ],
+      "good": [
+            "tính từ",
+            "good"
+      ],
+      "important": [
+            "tính từ",
+            "important"
+      ],
+      "last": [
+            "tính từ",
+            "last"
+      ],
+      "latest": [
+            "tính từ",
+            "late"
+      ],
+      "nearest": [
+            "tính từ",
+            "near"
+      ],
+      "new": [
+            "tính từ",
+            "new"
+      ],
+      "next": [
+            "tính từ",
+            "next"
+      ],
+      "relaxing": [
+            "tính từ",
+            "relaxing"
+      ],
+      "single": [
+            "tính từ",
+            "single"
+      ],
+      "spoken": [
+            "tính từ",
+            "spoken"
+      ],
+      "sunny": [
+            "tính từ",
+            "sunny"
+      ],
+      "early": [
+            "tính từ/trạng từ",
+            "early"
+      ],
+      "near": [
+            "giới từ/trạng từ/tính từ",
+            "near"
+      ],
+      "far": [
+            "trạng từ/tính từ",
+            "far"
+      ],
+      "weekly": [
+            "tính từ/trạng từ",
+            "weekly"
+      ],
+      "online": [
+            "trạng từ/tính từ",
+            "online"
+      ],
+      "right": [
+            "trạng từ",
+            "right"
+      ],
+      "ago": [
+            "trạng từ",
+            "ago"
+      ],
+      "currently": [
+            "trạng từ",
+            "currently"
+      ],
+      "here": [
+            "trạng từ",
+            "here"
+      ],
+      "neatly": [
+            "trạng từ",
+            "neatly"
+      ],
+      "now": [
+            "trạng từ",
+            "now"
+      ],
+      "often": [
+            "trạng từ",
+            "often"
+      ],
+      "today": [
+            "trạng từ",
+            "today"
+      ],
+      "tomorrow": [
+            "trạng từ",
+            "tomorrow"
+      ],
+      "tonight": [
+            "trạng từ",
+            "tonight"
+      ],
+      "usually": [
+            "trạng từ",
+            "usually"
+      ],
+      "very": [
+            "trạng từ",
+            "very"
+      ],
+      "yesterday": [
+            "trạng từ",
+            "yesterday"
+      ],
+      "please": [
+            "trợ từ lịch sự",
+            "please"
+      ],
+      "down": [
+            "tiểu từ/trạng từ",
+            "down"
+      ],
+      "up": [
+            "tiểu từ/trạng từ",
+            "up"
+      ],
+      "a": [
+            "mạo từ",
+            "a"
+      ],
+      "an": [
+            "mạo từ",
+            "an"
+      ],
+      "the": [
+            "mạo từ",
+            "the"
+      ],
+      "and": [
+            "liên từ",
+            "and"
+      ],
+      "before": [
+            "giới từ/liên từ",
+            "before"
+      ],
+      "after": [
+            "giới từ/liên từ",
+            "after"
+      ],
+      "due": [
+            "tính từ (due to)",
+            "due"
+      ],
+      "at": [
+            "giới từ",
+            "at"
+      ],
+      "by": [
+            "giới từ",
+            "by"
+      ],
+      "for": [
+            "giới từ",
+            "for"
+      ],
+      "from": [
+            "giới từ",
+            "from"
+      ],
+      "in": [
+            "giới từ",
+            "in"
+      ],
+      "of": [
+            "giới từ",
+            "of"
+      ],
+      "on": [
+            "giới từ",
+            "on"
+      ],
+      "to": [
+            "giới từ",
+            "to"
+      ],
+      "with": [
+            "giới từ",
+            "with"
+      ],
+      "i": [
+            "đại từ nhân xưng",
+            "i"
+      ],
+      "he": [
+            "đại từ nhân xưng",
+            "he"
+      ],
+      "she": [
+            "đại từ nhân xưng",
+            "she"
+      ],
+      "it": [
+            "đại từ nhân xưng",
+            "it"
+      ],
+      "we": [
+            "đại từ nhân xưng",
+            "we"
+      ],
+      "they": [
+            "đại từ nhân xưng",
+            "they"
+      ],
+      "you": [
+            "đại từ nhân xưng",
+            "you"
+      ],
+      "me": [
+            "đại từ tân ngữ",
+            "i"
+      ],
+      "my": [
+            "tính từ sở hữu",
+            "i"
+      ],
+      "our": [
+            "tính từ sở hữu",
+            "we"
+      ],
+      "your": [
+            "tính từ sở hữu",
+            "you"
+      ],
+      "this": [
+            "đại từ/tính từ chỉ định",
+            "this"
+      ],
+      "how": [
+            "từ để hỏi",
+            "how"
+      ],
+      "when": [
+            "từ để hỏi/liên từ",
+            "when"
+      ],
+      "every": [
+            "từ hạn định",
+            "every"
+      ],
+      "enough": [
+            "từ hạn định/trạng từ",
+            "enough"
+      ],
+      "eleven": [
+            "số đếm",
+            "eleven"
+      ],
+      "nine": [
+            "số đếm",
+            "nine"
+      ],
+      "three": [
+            "số đếm",
+            "three"
+      ],
+      "two": [
+            "số đếm",
+            "two"
+      ],
+      "days": [
+            "danh từ",
+            "day"
+      ],
+      "emails": [
+            "danh từ",
+            "email"
+      ],
+      "friends": [
+            "danh từ",
+            "friend"
+      ],
+      "groceries": [
+            "danh từ",
+            "grocery"
+      ],
+      "hours": [
+            "danh từ",
+            "hour"
+      ],
+      "messages": [
+            "danh từ",
+            "message"
+      ],
+      "nights": [
+            "danh từ",
+            "night"
+      ],
+      "plants": [
+            "danh từ",
+            "plant"
+      ],
+      "prices": [
+            "danh từ",
+            "price"
+      ],
+      "tickets": [
+            "danh từ",
+            "ticket"
+      ],
+      "vegetables": [
+            "danh từ",
+            "vegetable"
+      ],
+      "weekends": [
+            "danh từ",
+            "weekend"
+      ]
+};
+    const IRREGULAR_VERBS = {
+      be: ['am/is/are', 'being', 'was/were', 'been'],
+      do: ['does', 'doing', 'did', 'done'],
+      have: ['has', 'having', 'had', 'had'],
+      go: ['goes', 'going', 'went', 'gone'],
+      buy: ['buys', 'buying', 'bought', 'bought'],
+      bring: ['brings', 'bringing', 'brought', 'brought'],
+      drink: ['drinks', 'drinking', 'drank', 'drunk'],
+      pay: ['pays', 'paying', 'paid', 'paid'],
+      read: ['reads', 'reading', 'read', 'read'],
+      send: ['sends', 'sending', 'sent', 'sent'],
+      write: ['writes', 'writing', 'wrote', 'written'],
+      show: ['shows', 'showing', 'showed', 'shown'],
+      learn: ['learns', 'learning', 'learned', 'learned'],
+      travel: ['travels', 'traveling', 'traveled', 'traveled']
+    };
+    const UNCOUNTABLE_NOUNS = new Set(['coffee', 'data', 'food', 'homework', 'luggage',
+      'music', 'pronunciation', 'software', 'vocabulary', 'water', 'weather', 'work']);
+    const MODAL_USAGE = {
+      can: 'Khả năng ở hiện tại hoặc xin phép: I can swim. Sau can dùng động từ nguyên thể, không có to, không thêm -s.',
+      could: 'Quá khứ của can, hoặc nhờ vả lịch sự: Could you show me…? Sau could dùng động từ nguyên thể.',
+      should: 'Lời khuyên, điều nên làm: You should practice every day. Sau should dùng động từ nguyên thể.',
+      will: 'Tương lai: quyết định tức thời, lời hứa, dự đoán: I will call you tonight. Sau will dùng động từ nguyên thể.',
+      would: 'Giả định, mong muốn lịch sự (would like to…), điều kiện loại 2: I would travel if I had time.'
+    };
+    const PRONOUN_FORMS = {
+      i: ['I', 'me', 'my', 'mine'], you: ['you', 'you', 'your', 'yours'],
+      he: ['he', 'him', 'his', 'his'], she: ['she', 'her', 'her', 'hers'],
+      it: ['it', 'it', 'its', 'its'], we: ['we', 'us', 'our', 'ours'],
+      they: ['they', 'them', 'their', 'theirs']
+    };
+    const FUNCTION_NOTES = {
+      a: 'Đứng trước danh từ số ít đếm được, nhắc lần đầu hoặc nói chung: a single room. Không dùng với danh từ số nhiều/không đếm được.',
+      an: 'Giống a nhưng đứng trước âm nguyên âm: an English movie, an hour.',
+      the: 'Đứng trước danh từ đã xác định, cả hai bên đều biết: the airport, the nearest station. Dùng với so sánh nhất.',
+      and: 'Nối hai từ/cụm/mệnh đề cùng loại: sunny and cool.',
+      at: 'Giờ giấc và địa điểm cụ thể: at nine, at the airport, at home, at night.',
+      by: 'Phương tiện (by bus), tác nhân trong bị động (by my sister), hạn chót (by Friday).',
+      for: 'Mục đích, người nhận, khoảng thời gian: for three nights, for my friend.',
+      from: 'Điểm bắt đầu, nguồn gốc: from here, from Monday.',
+      in: 'Tháng/năm/buổi, nơi rộng, bên trong: in the morning, in December, in free time.',
+      of: 'Sở hữu, thành phần, đo lường: a cup of coffee, the end of the day.',
+      on: 'Ngày/thứ, bề mặt, trạng thái: on Saturday, on the balcony, on weekends, on time.',
+      to: 'Hướng tới nơi chốn (go to bed, travel to…) hoặc trước động từ nguyên thể (want to learn).',
+      with: 'Cùng với, bằng công cụ: with friends, pay with a credit card.',
+      before: 'Trước thời điểm/hành động: before work; before + V-ing/mệnh đề.',
+      after: 'Sau thời điểm/hành động: after work; after + V-ing/mệnh đề.',
+      how: 'Hỏi cách thức/mức độ: How far…? (bao xa), How much…? (bao nhiêu tiền/lượng), How many…? (bao nhiêu cái).',
+      when: 'Hỏi thời gian (When…?) hoặc nối mệnh đề thời gian: when I arrived.',
+      every: 'Mỗi: every day/week/morning. Đứng trước danh từ số ít: every day (không phải every days).',
+      enough: 'Đủ: enough + danh từ (enough water); tính từ + enough (big enough).',
+      please: 'Thêm vào câu nhờ vả/mệnh lệnh để lịch sự: Show me your passport, please.',
+      ago: 'Cách đây, đứng sau khoảng thời gian ở quá khứ đơn: two days ago.',
+      due: 'Due to + danh từ = vì, do: delayed due to bad weather.',
+      this: 'Cái này (gần người nói): this morning, this weekend. Số nhiều là these.',
+      right: 'Right now = ngay bây giờ; right cũng nghĩa là đúng/phải tùy ngữ cảnh.',
+      down: 'Tiểu từ trong cụm động từ: write down (ghi xuống), sit down.',
+      up: 'Tiểu từ trong cụm động từ: back up (sao lưu), wake up, pick up.'
+    };
+
+    function thirdPerson(verb) {
+      if (/(s|x|z|ch|sh|o)$/.test(verb)) return verb + 'es';
+      if (/[^aeiou]y$/.test(verb)) return verb.slice(0, -1) + 'ies';
+      return verb + 's';
+    }
+    function ingForm(verb) {
+      if (verb === 'be') return 'being';
+      if (/ie$/.test(verb)) return verb.slice(0, -2) + 'ying';
+      if (/(jog|plan|stop|shop|chat)$/.test(verb)) return verb + verb.slice(-1) + 'ing';
+      if (/[^aeiou]e$/.test(verb) && verb.length > 2) return verb.slice(0, -1) + 'ing';
+      return verb + 'ing';
+    }
+    function pastForm(verb) {
+      if (/e$/.test(verb)) return verb + 'd';
+      if (/[^aeiou]y$/.test(verb)) return verb.slice(0, -1) + 'ied';
+      if (/(jog|plan|stop|shop|chat)$/.test(verb)) return verb + verb.slice(-1) + 'ed';
+      return verb + 'ed';
+    }
+    function verbForms(lemma) {
+      const irr = IRREGULAR_VERBS[lemma];
+      if (irr) return { base: lemma, third: irr[0], ing: irr[1], past: irr[2], pp: irr[3] };
+      const past = pastForm(lemma);
+      return { base: lemma, third: thirdPerson(lemma), ing: ingForm(lemma), past, pp: past };
+    }
+    function pluralNoun(noun) {
+      if (noun === 'data') return 'data (không đếm được/thường dùng như số nhiều)';
+      if (/(s|x|z|ch|sh)$/.test(noun)) return noun + 'es';
+      if (/[^aeiou]y$/.test(noun)) return noun.slice(0, -1) + 'ies';
+      return noun + 's';
+    }
+    function adjForms(adj) {
+      const irr = { good: ['better', 'best'], bad: ['worse', 'worst'],
+        far: ['farther/further', 'farthest/furthest'], near: ['nearer', 'nearest'],
+        late: ['later', 'latest'], last: ['later', 'latest/last'],
+        early: ['earlier', 'earliest'] };
+      if (irr[adj]) return irr[adj];
+      if (['single', 'spoken', 'english', 'weekly'].includes(adj)) return null;
+      if (['relaxing', 'important'].includes(adj)) {
+        return ['more ' + adj, 'most ' + adj];
+      }
+      if (/[^aeiou]y$/.test(adj)) return [adj.slice(0, -1) + 'ier', adj.slice(0, -1) + 'iest'];
+      if (/e$/.test(adj)) return [adj + 'r', adj + 'st'];
+      return [adj + 'er', adj + 'est'];
+    }
+
+    function dictRows(entry) {
+      const word = entry.word;
+      if (entry.isPhrase) return phraseRows(word);
+      const [pos, lemma] = WORD_INFO[word] || ['danh từ', word];
+      const inApp = (form) => Object.prototype.hasOwnProperty.call(VOCAB_MEANINGS, form);
+      const row = (form, label, usage) => ({
+        form, label, usage,
+        current: form.split('/').some(f => f.toLowerCase() === word),
+        inApp: form.split('/').some(inApp)
+      });
+      if (pos === 'động từ to be') {
+        return { pos, lemma, rows: [
+          row('am', 'Hiện tại · I', 'I am + danh từ/tính từ/V-ing: I am checking the schedule.'),
+          row('is', 'Hiện tại · he/she/it', 'He/She/It is…: She is my sister; It is sunny.'),
+          row('are', 'Hiện tại · you/we/they', 'You/We/They are…: We are drinking coffee.'),
+          row('was', 'Quá khứ · I/he/she/it', 'I/He/She/It was…: Our flight was delayed.'),
+          row('were', 'Quá khứ · you/we/they', 'You/We/They were…; giả định: If I were you…'),
+          row('been', 'Quá khứ phân từ (V3)', 'have/has/had been: I have been busy.'),
+          row('being', 'V-ing', 'am/is/are being + tính từ (tạm thời): He is being careful.')
+        ]};
+      }
+      if (pos === 'động từ khuyết thiếu') {
+        return { pos, lemma, rows: [
+          row(word, 'Dạng duy nhất', MODAL_USAGE[word] + ' Không chia theo ngôi, không có dạng -ing/-ed.')
+        ]};
+      }
+      if (pos === 'động từ' || pos === 'trợ động từ phủ định') {
+        const f = verbForms(lemma);
+        const rows = [];
+        if (pos === 'trợ động từ phủ định') {
+          const who = word === "don't" ? 'I/you/we/they ở hiện tại đơn'
+            : word === "doesn't" ? 'he/she/it ở hiện tại đơn'
+            : 'mọi ngôi ở quá khứ đơn';
+          rows.push(row(word, 'Phủ định', `${word} + động từ nguyên thể, dùng với ${who}: ${word} + ${lemma === 'do' ? 'V' : lemma}.`));
+        }
+        rows.push(
+          row(f.base, 'Nguyên thể (V)',
+            `I/you/we/they + ${f.base} (hiện tại đơn); sau can/will/should, sau to, sau don't/doesn't/didn't; câu mệnh lệnh.`),
+          row(f.third, 'Hiện tại đơn · he/she/it (V-s/es)',
+            `He/She/It + ${f.third} khi nói thói quen, lịch trình, sự thật ở hiện tại đơn.`),
+          row(f.ing, 'V-ing',
+            `am/is/are/was/were + ${f.ing} (đang diễn ra); sau giới từ (before/after/without + ${f.ing}); làm chủ ngữ.`),
+          row(f.past, 'Quá khứ đơn (V2)',
+            `Hành động đã kết thúc trong quá khứ (yesterday, last week, two days ago). Phủ định/câu hỏi dùng did/didn't + ${f.base}.`),
+          row(f.pp, 'Quá khứ phân từ (V3)',
+            `have/has/had + ${f.pp} (thì hoàn thành); be + ${f.pp} (câu bị động).`)
+        );
+        return { pos, lemma, rows };
+      }
+      if (pos === 'danh từ') {
+        if (UNCOUNTABLE_NOUNS.has(lemma)) {
+          return { pos, lemma, rows: [
+            row(lemma, 'Không đếm được',
+              `Không dùng a/an, không thêm -s. Nói lượng bằng some/much/a cup of…: some ${lemma}.`)
+          ]};
+        }
+        return { pos, lemma, rows: [
+          row(lemma, 'Số ít', `a/an + ${lemma} khi nhắc một cái/lần đầu; the + ${lemma} khi đã xác định.`),
+          row(pluralNoun(lemma), 'Số nhiều',
+            `Sau số đếm từ hai trở lên, many/few/these: two ${pluralNoun(lemma)}. Động từ chia số nhiều.`)
+        ]};
+      }
+      if (pos.startsWith('tính từ') && !PRONOUN_FORMS[lemma]) {
+        const forms = adjForms(lemma);
+        if (!forms) {
+          return { pos, lemma, rows: [
+            row(lemma, 'Dạng gốc', `Đứng trước danh từ hoặc sau be. Tính từ này không dùng so sánh hơn/nhất thông thường.`)
+          ]};
+        }
+        const [comp, sup] = forms;
+        return { pos, lemma, rows: [
+          row(lemma, 'Dạng gốc', `Đứng trước danh từ (${lemma} + danh từ) hoặc sau be/seem/look: It is ${lemma}.`),
+          row(comp, 'So sánh hơn', `So sánh hai đối tượng: ${comp} than…`),
+          row(sup, 'So sánh nhất', `So sánh nhất trong nhóm, thường có the: the ${sup}.`)
+        ]};
+      }
+      if (PRONOUN_FORMS[lemma]) {
+        const [subj, obj, possAdj, possPron] = PRONOUN_FORMS[lemma];
+        return { pos, lemma, rows: [
+          row(subj, 'Chủ ngữ', `${subj} + động từ, đứng đầu câu làm chủ ngữ.`),
+          row(obj, 'Tân ngữ', `Đứng sau động từ/giới từ: show ${obj}, with ${obj}.`),
+          row(possAdj, 'Tính từ sở hữu', `${possAdj} + danh từ: ${possAdj} book.`),
+          row(possPron, 'Đại từ sở hữu', `Đứng một mình thay cho cụm sở hữu: This book is ${possPron}.`)
+        ]};
+      }
+      if (pos.includes('trạng từ')) {
+        const rows = [row(word, 'Trạng từ',
+          'Bổ nghĩa cho động từ/tính từ/cả câu; vị trí thường sau động từ, trước tính từ, hoặc đầu/cuối câu tùy loại.')];
+        if (['early', 'far', 'near'].includes(word)) {
+          const [comp, sup] = adjForms(word);
+          rows.push(row(comp, 'So sánh hơn', `${comp} than…`),
+                    row(sup, 'So sánh nhất', `the ${sup}`));
+        }
+        return { pos, lemma, rows };
+      }
+      return { pos, lemma, rows: [
+        row(word, pos, FUNCTION_NOTES[word] || 'Dạng cố định, không chia.')
+      ]};
+    }
+
+    function phraseRows(phrase) {
+      const row = (form, label, usage) => ({ form, label, usage, current: form === phrase, inApp: form === phrase });
+      const verbPhrase = (lemma, rest) => {
+        const f = verbForms(lemma);
+        return { pos: 'cụm động từ', lemma: phrase, rows: [
+          row(`${f.base} ${rest}`, 'Nguyên thể', `I/you/we/they + ${f.base} ${rest}; sau can/will/should/to.`),
+          row(`${f.third} ${rest}`, 'Hiện tại đơn · he/she/it', `He/She/It + ${f.third} ${rest}.`),
+          row(`${f.ing} ${rest}`, 'V-ing', `am/is/are + ${f.ing} ${rest} (đang diễn ra); sau giới từ.`),
+          row(`${f.past} ${rest}`, 'Quá khứ đơn', `Đã xảy ra và kết thúc trong quá khứ; phủ định didn't + ${f.base} ${rest}.`),
+          row(`${f.pp} ${rest}`, 'Quá khứ phân từ (V3)', `have/has/had + ${f.pp} ${rest}; be + ${f.pp} ${rest} (bị động).`)
+        ]};
+      };
+      const fixed = (usage) => ({ pos: 'cụm từ cố định', lemma: phrase,
+        rows: [row(phrase, 'Dạng cố định', usage)] });
+      switch (phrase) {
+        case 'back up': return verbPhrase('back', 'up');
+        case 'check in': return verbPhrase('check', 'in');
+        case 'check on': return verbPhrase('check', 'on');
+        case 'look for': return verbPhrase('look', 'for');
+        case 'write down': return verbPhrase('write', 'down');
+        case 'go to bed': return verbPhrase('go', 'to bed');
+        case 'have to': return { pos: 'cụm động từ khuyết thiếu', lemma: phrase, rows: [
+          row('have to', 'Hiện tại · I/you/we/they', 'I/You/We/They have to + V nguyên thể: I have to go.'),
+          row('has to', 'Hiện tại · he/she/it', 'He/She/It has to + V: She has to work.'),
+          row('had to', 'Quá khứ · mọi ngôi', 'had to + V: We had to wait. Phủ định: did not have to (không cần).')
+        ]};
+        case 'has to': { const r = phraseRows('have to'); r.rows.forEach(x => x.current = x.form === 'has to'); return r; }
+        case 'would like': return fixed('Muốn (lịch sự): would like + danh từ hoặc to + V. Không chia theo ngôi, không có dạng quá khứ riêng.');
+        case 'free time': return fixed('Thời gian rảnh; thường dùng in my free time. Time ở đây không đếm được.');
+        case 'right now': return fixed('Ngay bây giờ; dấu hiệu của hiện tại tiếp diễn: I am busy right now.');
+        case 'at the moment': return fixed('Lúc này; dấu hiệu của hiện tại tiếp diễn, đứng đầu hoặc cuối câu.');
+        case 'due to': return fixed('Vì, do + danh từ/cụm danh từ: delayed due to bad weather. Khác because + mệnh đề.');
+        case 'how far': return fixed('Hỏi khoảng cách: How far is it from here? Trả lời bằng khoảng cách/thời gian di chuyển.');
+        case 'credit card': return fixed('Thẻ tín dụng; số nhiều: credit cards. Pay by/with a credit card.');
+        case 'spoken english': return fixed('Tiếng Anh nói; spoken là quá khứ phân từ của speak dùng như tính từ trước danh từ.');
+        default: return fixed('Cụm chỉ thời gian cố định, dùng như trạng từ ở đầu/cuối câu; chú ý giới từ đi kèm (in the morning, on weekends, every day không giới từ).');
+      }
+    }
+
+    function dictDetailsHtml(entry) {
+      const info = dictRows(entry);
+      const rows = info.rows.map(r => `
+        <div class="flex gap-2 px-2 py-1.5 rounded-lg ${r.current ? 'bg-[#ece7dc]' : ''}">
+          <button type="button" data-speak="${escapeHtml(r.form)}" title="Nghe phát âm"
+            class="shrink-0 font-serif-prompt font-semibold text-[#1e2022] hover:underline text-left">${escapeHtml(r.form)}</button>
+          <div class="min-w-0">
+            <span class="text-[11px] font-semibold text-[#6e6a61]">${escapeHtml(r.label)}${r.current ? ' · dạng này' : ''}${r.inApp && !r.current ? ' · có trong app' : ''}</span>
+            <p class="text-xs text-[#4d4940]">${escapeHtml(r.usage)}</p>
+          </div>
+        </div>`).join('');
+      return `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#e0e7ff] text-[#3730a3]">${escapeHtml(info.pos)}</span>
+        <details class="mt-2">
+          <summary class="text-xs font-semibold text-[#433f37] cursor-pointer select-none">📖 Chia từ &amp; khi nào dùng</summary>
+          <div class="mt-1.5 space-y-0.5">${rows}</div>
+        </details>`;
+    }
+
+    function dictSearchText(entry) {
+      const info = dictRows(entry);
+      return `${entry.word} ${info.pos} ${info.lemma} ${info.rows.map(r => r.form).join(' ')} ${entry.meaning}`;
+    }
+
     // ===== Giao diện Từ vựng (sắp xếp theo chữ cái đầu) =====
     const elVocabModal = document.getElementById('vocabModal');
     const elVocabSearch = document.getElementById('vocabSearchInput');
@@ -1955,19 +3179,17 @@
     const elVocabSummary = document.getElementById('vocabSummary');
 
     function vocabRowHtml(entry) {
-      const badge = entry.isPhrase
-        ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ece7dc] text-[#6e6a61]">cụm từ</span>'
-        : '';
+      const badge = dictDetailsHtml(entry);
       return `<div class="border border-[#e4ddd0] rounded-xl bg-white/70 px-3.5 py-2.5 flex items-start gap-3">
         <div class="flex-1 min-w-0">
           <div class="flex items-baseline gap-2 flex-wrap">
             <span class="font-serif-prompt font-semibold text-[#1e2022]">${escapeHtml(entry.word)}</span>
-            ${badge}
             <span class="text-[11px] font-medium text-[#8a8478]">×${entry.count.toLocaleString('vi-VN')}</span>
           </div>
           <p class="text-sm text-[#4d4940]">${escapeHtml(entry.meaning)}</p>
           <p class="text-xs italic text-[#6e6a61] mt-1">${escapeHtml(entry.exampleEn)}</p>
           <p class="text-xs text-[#8a8478]">${escapeHtml(entry.exampleVi)}</p>
+          ${badge}
         </div>
         <button type="button" data-speak="${escapeHtml(entry.word)}" title="Nghe phát âm"
           class="shrink-0 w-9 h-9 rounded-full border border-[#d6cfc2] bg-[#f4f1ea] hover:bg-[#e7e1d4] flex items-center justify-center transition"
@@ -1979,14 +3201,13 @@
       const bucket = buildVocabulary().get('ALL');
       const query = stripDiacritics(elVocabSearch.value.trim());
       const match = (entry) => !query ||
-        stripDiacritics(entry.word).includes(query) ||
-        stripDiacritics(entry.meaning).includes(query);
+        stripDiacritics(dictSearchText(entry)).includes(query);
       const entries = [
         ...Array.from(bucket.words.values()).map(e => ({ ...e, isPhrase: false })),
         ...Array.from(bucket.phrases.values()).map(e => ({ ...e, isPhrase: true }))
       ].filter(match).sort((a, b) => a.word.localeCompare(b.word));
       elVocabSummary.textContent =
-        `${bucket.words.size} từ và ${bucket.phrases.size} cụm từ · sắp xếp theo chữ cái đầu` +
+        `${bucket.words.size} từ và ${bucket.phrases.size} cụm từ · A–Z · có chia từ & cách dùng` +
         (query ? ` · đang lọc còn ${entries.length}` : '');
       const letters = Array.from(new Set(entries.map(e => e.word[0].toUpperCase())));
       elVocabLetters.innerHTML = letters.map(letter =>

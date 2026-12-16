@@ -2,11 +2,14 @@
 
 Ứng dụng web luyện dịch Việt → Anh: xem câu tiếng Việt, gõ lại câu tiếng Anh
 theo từng từ, kiểm tra đúng/sai, nghe phát âm, ôn lại "câu hay sai" và theo
-dõi chuỗi ngày học (streak). Mục **📚 Từ vựng A–Z** tổng hợp
+dõi chuỗi ngày học (streak). Mục **📕 Từ điển A–Z** tổng hợp
 toàn bộ 297 từ và các cụm từ hay gặp trong 10.000 câu, sắp xếp theo
 chữ cái đầu (A, B, C…) với thanh chữ cái để nhảy nhanh tới từng nhóm,
 kèm nghĩa tiếng Việt, số lần xuất hiện, câu ví dụ, tìm kiếm và nghe
-phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Mục
+phát âm từng từ. Mỗi từ còn có từ loại và mục **Chia từ & khi nào dùng**:
+bảng dạng chia đầy đủ (do/does/doing/did/done, số ít/số nhiều, so sánh
+hơn/nhất…) kèm trường hợp dùng từng dạng, tra được cả theo dạng chia
+(bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Mục
 **📖 Ngữ pháp CEFR** tổng hợp toàn bộ ngữ pháp theo khung tham chiếu
 châu Âu CEFR (chuẩn quốc tế) từ A1 đến C1: công thức, cách dùng, câu ví
 dụ, lưu ý lỗi thường gặp, lọc theo cấp độ và tìm kiếm; chủ điểm nào có
@@ -71,7 +74,7 @@ python3 -m http.server 8000
 | File | Vai trò |
 | --- | --- |
 | `index.html` | Toàn bộ giao diện, logic và 10.000 câu luyện tập |
-| `VOCABULARY.md` | Từ vựng tổng hợp A–Z theo chữ cái đầu (tạo tự động) |
+| `VOCABULARY.md` | Từ điển A–Z theo chữ cái đầu, kèm dạng chia (tạo tự động) |
 | `GRAMMAR.md` | Ngữ pháp CEFR A1–C1 (tạo tự động) |
 | `tools/build_grammar.py` | Tạo lại `GRAMMAR.md` từ `index.html` |
 | `tools/build_vocabulary.py` | Tạo lại `VOCABULARY.md` từ `index.html` |

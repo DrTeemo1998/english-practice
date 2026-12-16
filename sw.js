@@ -1,6 +1,6 @@
 // Offline cache for Trạm Luyện Viết Tiếng Anh.
 // Bump CACHE_VERSION whenever index.html or assets change.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CORE_CACHE = `english-practice-core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `english-practice-runtime-${CACHE_VERSION}`;
 const CORE_ASSETS = [
