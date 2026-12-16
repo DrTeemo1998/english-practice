@@ -2,8 +2,11 @@
 
 Ứng dụng web luyện dịch Việt → Anh: xem câu tiếng Việt, gõ lại câu tiếng Anh
 theo từng từ, kiểm tra đúng/sai, nghe phát âm, ôn lại "câu hay sai" và theo
-dõi chuỗi ngày học (streak). Tiến độ lưu ngay trên thiết bị bằng
-`localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
+dõi chuỗi ngày học (streak). Mục **📚 Từ vựng theo chủ đề** tổng hợp
+toàn bộ 297 từ và các cụm từ hay gặp trong 10.000 câu theo 8 chủ đề,
+kèm nghĩa tiếng Việt, số lần xuất hiện, câu ví dụ, tìm kiếm và nghe
+phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Tiến độ lưu
+ngay trên thiết bị bằng `localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
 
 Đây là một **PWA** (Progressive Web App): cài lên màn hình chính iPhone như
 một app thật, mở toàn màn hình và dùng được ngoại tuyến sau lần mở đầu tiên
@@ -62,6 +65,8 @@ python3 -m http.server 8000
 | File | Vai trò |
 | --- | --- |
 | `index.html` | Toàn bộ giao diện, logic và 10.000 câu luyện tập |
+| `VOCABULARY.md` | Từ vựng tổng hợp theo chủ đề (tạo tự động) |
+| `tools/build_vocabulary.py` | Tạo lại `VOCABULARY.md` từ `index.html` |
 | `manifest.webmanifest` | Khai báo PWA (tên app, biểu tượng, màu nền) |
 | `sw.js` | Service worker: bộ nhớ đệm ngoại tuyến |
 | `assets/mascot.png` | Linh vật |
