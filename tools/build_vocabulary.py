@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate VOCABULARY.md from index.html.
 
-Extracts every English word used in the 10,000 practice sentences,
-groups the words (and common phrases) by topic, and writes a Markdown
-table per topic with Vietnamese meaning, occurrence count and an
+Extracts every English word (and common phrase) used in the 10,000
+practice sentences and writes one Markdown table per initial letter
+(A, B, C, ...), with Vietnamese meaning, occurrence count and an
 example sentence. Meanings live in VOCAB_MEANINGS inside index.html,
-which the app itself also uses for its "Từ vựng theo chủ đề" screen.
+which the app itself also uses for its "Từ vựng A–Z" screen.
 
 Usage: python3 tools/build_vocabulary.py
 """
@@ -25,38 +25,24 @@ def extract(html: str, name: str):
 
 
 def collect(sentences, phrases):
-    topics = []
-    buckets = {}
+    words, phrase_entries = {}, {}
     phrase_res = [
-        (phrase, meaning, re.compile(rf"\b(?:{pattern})\b", re.I))
-        for phrase, meaning, pattern in phrases
+        (phrase, re.compile(rf"\b(?:{pattern})\b", re.I))
+        for phrase, _meaning, pattern in phrases
     ]
-    for vi, en, topic in sentences:
-        if topic not in buckets:
-            topics.append(topic)
-            buckets[topic] = {"words": {}, "phrases": {}}
-        bucket = buckets[topic]
+    for vi, en, _topic in sentences:
         for raw in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", en):
-            word = raw.lower()
-            entry = bucket["words"].setdefault(
-                word, {"count": 0, "example_en": en, "example_vi": vi})
+            entry = words.setdefault(
+                raw.lower(), {"count": 0, "example_en": en, "example_vi": vi})
             entry["count"] += 1
-        for phrase, _meaning, regex in phrase_res:
+        for phrase, regex in phrase_res:
             hits = regex.findall(en)
             if not hits:
                 continue
-            entry = bucket["phrases"].setdefault(
+            entry = phrase_entries.setdefault(
                 phrase, {"count": 0, "example_en": en, "example_vi": vi})
             entry["count"] += len(hits)
-    return topics, buckets
-
-
-def table(rows):
-    lines = ["| Từ | Nghĩa | Số lần | Ví dụ |", "| --- | --- | ---: | --- |"]
-    for word, meaning, count, example_en, example_vi in rows:
-        lines.append(
-            f"| {word} | {meaning} | {count} | {example_en} — {example_vi} |")
-    return lines
+    return words, phrase_entries
 
 
 def main():
@@ -66,67 +52,63 @@ def main():
     phrases = extract(html, "VOCAB_PHRASES")
     phrase_meanings = {phrase: meaning for phrase, meaning, _ in phrases}
 
-    all_words = {
-        w.lower()
-        for _vi, en, _topic in sentences
-        for w in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", en)
-    }
-    missing = sorted(all_words - set(meanings))
+    words, phrase_entries = collect(sentences, phrases)
+    missing = sorted(set(words) - set(meanings))
     if missing:
         raise SystemExit(f"Thiếu nghĩa cho các từ: {', '.join(missing)}")
 
-    topics, buckets = collect(sentences, phrases)
-    total_tokens = sum(
-        len(re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", en))
-        for _vi, en, _topic in sentences)
+    entries = [
+        (word, meanings[word], e["count"], e["example_en"], e["example_vi"], False)
+        for word, e in words.items()
+    ] + [
+        (phrase, phrase_meanings[phrase], e["count"],
+         e["example_en"], e["example_vi"], True)
+        for phrase, e in phrase_entries.items()
+    ]
+    entries.sort(key=lambda e: e[0].lower())
+    by_letter = collections.defaultdict(list)
+    for entry in entries:
+        by_letter[entry[0][0].upper()].append(entry)
 
+    total_tokens = sum(e["count"] for e in words.values())
     out = [
-        "# Từ vựng tổng hợp theo chủ đề",
+        "# Từ vựng A–Z theo chữ cái đầu",
         "",
-        f"Toàn bộ **{len(all_words)} từ** xuất hiện trong "
-        f"**{len(sentences):,} câu** luyện tập "
-        f"({total_tokens:,} lượt từ), tổng hợp theo "
-        f"{len(topics)} chủ đề, kèm nghĩa tiếng Việt, số lần xuất hiện "
-        "trong chủ đề và một câu ví dụ. Một từ có thể xuất hiện ở nhiều "
-        "chủ đề nên được liệt kê ở từng chủ đề đó.",
+        f"Toàn bộ **{len(words)} từ** và **{len(phrase_entries)} cụm từ** "
+        f"xuất hiện trong **{len(sentences):,} câu** luyện tập "
+        f"({total_tokens:,} lượt từ), sắp xếp theo chữ cái đầu, kèm nghĩa "
+        "tiếng Việt, số lần xuất hiện và một câu ví dụ. Cụm từ được đánh "
+        "dấu *(cụm từ)*.",
         "",
         "File này được tạo tự động bằng `tools/build_vocabulary.py` từ dữ "
-        "liệu trong `index.html`; trong app, chạm **📚 Từ vựng theo chủ "
-        "đề** để xem, tìm kiếm và nghe phát âm từng từ.",
+        "liệu trong `index.html`; trong app, chạm **📚 Từ vựng A–Z** để "
+        "xem, tìm kiếm và nghe phát âm từng từ.",
         "",
         "## Tổng quan",
         "",
-        "| Chủ đề | Số câu | Số từ | Số cụm từ |",
-        "| --- | ---: | ---: | ---: |",
+        "| Chữ cái | Số mục |",
+        "| --- | ---: |",
     ]
-    sentence_counts = collections.Counter(topic for _vi, _en, topic in sentences)
-    for topic in topics:
-        bucket = buckets[topic]
-        out.append(
-            f"| {topic} | {sentence_counts[topic]:,} | "
-            f"{len(bucket['words'])} | {len(bucket['phrases'])} |")
+    for letter in sorted(by_letter):
+        out.append(f"| {letter} | {len(by_letter[letter])} |")
     out.append("")
 
-    for topic in topics:
-        bucket = buckets[topic]
-        out += [f"## {topic}", ""]
-        if bucket["phrases"]:
-            out += [f"### Cụm từ hay gặp ({len(bucket['phrases'])})", ""]
-            out += table(
-                (phrase, phrase_meanings[phrase], e["count"],
-                 e["example_en"], e["example_vi"])
-                for phrase, e in sorted(bucket["phrases"].items()))
-            out.append("")
-        out += [f"### Từ vựng ({len(bucket['words'])})", ""]
-        out += table(
-            (word, meanings[word], e["count"], e["example_en"], e["example_vi"])
-            for word, e in sorted(bucket["words"].items()))
+    for letter in sorted(by_letter):
+        group = by_letter[letter]
+        out += [f"## {letter} ({len(group)})", "",
+                "| Từ | Nghĩa | Số lần | Ví dụ |", "| --- | --- | ---: | --- |"]
+        for word, meaning, count, example_en, example_vi, is_phrase in group:
+            label = f"{word} *(cụm từ)*" if is_phrase else word
+            out.append(
+                f"| {label} | {meaning} | {count} | "
+                f"{example_en} — {example_vi} |")
         out.append("")
 
     target = ROOT / "VOCABULARY.md"
     target.write_text("\n".join(out), encoding="utf-8")
     print(f"Đã ghi {target} ({target.stat().st_size:,} byte): "
-          f"{len(all_words)} từ, {len(topics)} chủ đề")
+          f"{len(words)} từ, {len(phrase_entries)} cụm từ, "
+          f"{len(by_letter)} chữ cái")
 
 
 if __name__ == "__main__":
