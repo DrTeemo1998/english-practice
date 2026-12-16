@@ -1,6 +1,6 @@
 # Tiếng Trung giản thể: từ điển & ngữ pháp HSK
 
-Chế độ tiếng Trung của app luyện cùng **10.000 câu** như tiếng Anh (chữ giản thể + pinyin, gõ pinyin hoặc chữ Hán đều được chấm), với từ điển **205 từ** xếp theo pinyin và **36 chủ điểm ngữ pháp HSK 1–6**.
+Chế độ tiếng Trung của app luyện cùng **10.000 câu** như tiếng Anh (chữ giản thể + pinyin, gõ pinyin hoặc chữ Hán đều được chấm), với từ điển **204 từ** xếp theo pinyin và **36 chủ điểm ngữ pháp HSK 1–6**.
 
 File này được tạo tự động bằng `tools/build_chinese.py` từ dữ liệu trong `index.html`; trong app, chuyển sang **🇨🇳 Tiếng Trung** rồi chạm **Từ điển HSK** hoặc **Ngữ pháp HSK**.
 
@@ -8,7 +8,6 @@ File này được tạo tự động bằng `tools/build_chinese.py` từ dữ 
 
 | Chữ Hán | Pinyin | Nghĩa | Từ loại | HSK |
 | --- | --- | --- | --- | ---: |
-| 班 | bān | ca làm, lớp | danh từ | 2 |
 | 办理 | bànlǐ | làm thủ tục | động từ | 4 |
 | 报告 | bàogào | báo cáo | danh từ | 3 |
 | 备份 | bèifèn | sao lưu | động từ | 5 |
@@ -214,7 +213,7 @@ File này được tạo tự động bằng `tools/build_chinese.py` từ dữ 
 | 昨天 | zuótiān | hôm qua | danh từ thời gian | 1 |
 | 昨晚 | zuówǎn | tối qua | danh từ thời gian | 2 |
 
-Số từ theo cấp HSK: HSK 1: 74, HSK 2: 56, HSK 3: 38, HSK 4: 32, HSK 5: 5.
+Số từ theo cấp HSK: HSK 1: 74, HSK 2: 55, HSK 3: 38, HSK 4: 32, HSK 5: 5.
 
 ## Ngữ pháp HSK 1–6
 
