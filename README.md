@@ -6,7 +6,12 @@ dõi chuỗi ngày học (streak). Mục **📚 Từ vựng A–Z** tổng hợp
 toàn bộ 297 từ và các cụm từ hay gặp trong 10.000 câu, sắp xếp theo
 chữ cái đầu (A, B, C…) với thanh chữ cái để nhảy nhanh tới từng nhóm,
 kèm nghĩa tiếng Việt, số lần xuất hiện, câu ví dụ, tìm kiếm và nghe
-phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Tiến độ lưu
+phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Mục
+**📖 Ngữ pháp CEFR** tổng hợp toàn bộ ngữ pháp theo khung tham chiếu
+châu Âu CEFR (chuẩn quốc tế) từ A1 đến C1: công thức, cách dùng, câu ví
+dụ, lưu ý lỗi thường gặp, lọc theo cấp độ và tìm kiếm; chủ điểm nào có
+trong 10.000 câu được đánh dấu riêng (bản Markdown: [GRAMMAR.md](GRAMMAR.md)).
+Tiến độ lưu
 ngay trên thiết bị bằng `localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
 
 Đây là một **PWA** (Progressive Web App): cài lên màn hình chính iPhone như
@@ -67,6 +72,8 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html` | Toàn bộ giao diện, logic và 10.000 câu luyện tập |
 | `VOCABULARY.md` | Từ vựng tổng hợp A–Z theo chữ cái đầu (tạo tự động) |
+| `GRAMMAR.md` | Ngữ pháp CEFR A1–C1 (tạo tự động) |
+| `tools/build_grammar.py` | Tạo lại `GRAMMAR.md` từ `index.html` |
 | `tools/build_vocabulary.py` | Tạo lại `VOCABULARY.md` từ `index.html` |
 | `manifest.webmanifest` | Khai báo PWA (tên app, biểu tượng, màu nền) |
 | `sw.js` | Service worker: bộ nhớ đệm ngoại tuyến |

@@ -204,15 +204,20 @@
         </button>
       </div>
 
-      <!-- Vocabulary + Settings Buttons -->
-      <div class="flex items-stretch gap-2.5">
+      <!-- Vocabulary + Grammar + Settings Buttons -->
+      <div class="grid grid-cols-3 gap-2.5">
         <button id="btnVocab" type="button"
-          class="flex-1 py-2.5 px-3 rounded-xl bg-[#ece7dc] hover:bg-[#e2dccf] border border-[#d6cfc2] text-[#433f37] text-[13px] sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          class="py-2.5 px-2 rounded-xl bg-[#ece7dc] hover:bg-[#e2dccf] border border-[#d6cfc2] text-[#433f37] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
           <span>📚</span>
           <span>Từ vựng A–Z</span>
         </button>
+        <button id="btnGrammar" type="button"
+          class="py-2.5 px-2 rounded-xl bg-[#ece7dc] hover:bg-[#e2dccf] border border-[#d6cfc2] text-[#433f37] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <span>📖</span>
+          <span>Ngữ pháp CEFR</span>
+        </button>
         <button id="btnSettings" type="button"
-          class="flex-1 py-2.5 px-3 rounded-xl border border-dashed border-[#bdb5a6] bg-white/40 hover:bg-white/80 text-[#4d4940] text-[13px] sm:text-sm font-medium transition flex items-center justify-center gap-1.5">
+          class="py-2.5 px-2 rounded-xl border border-dashed border-[#bdb5a6] bg-white/40 hover:bg-white/80 text-[#4d4940] text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1.5">
           <span>⚙️</span>
           <span>Cài đặt &amp; Chủ đề</span>
         </button>
@@ -324,6 +329,33 @@
         Toàn bộ từ được tổng hợp tự động từ 10.000 câu luyện tập, kèm nghĩa, số lần xuất hiện,
         câu ví dụ và nút nghe phát âm, sắp xếp theo chữ cái đầu. Chạm một chữ cái
         ở trên để nhảy tới nhóm đó, chạm 🔊 để nghe từng từ.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- Grammar Modal -->
+  <div id="grammarModal" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] hidden items-center justify-center p-3 sm:p-4 z-40">
+    <div class="bg-[#faf8f3] border border-[#d6cfc2] rounded-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col p-5 sm:p-6 shadow-xl animate-pop">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-lg font-bold text-[#1e2022]">📖 Ngữ pháp CEFR</h2>
+          <p id="grammarSummary" class="text-xs text-[#6e6a61] mt-0.5"></p>
+        </div>
+        <button id="btnCloseGrammar" type="button" class="w-8 h-8 shrink-0 rounded-full hover:bg-[#ece7dc] flex items-center justify-center text-lg" aria-label="Đóng">✕</button>
+      </div>
+
+      <div id="grammarLevels" class="flex flex-wrap gap-1.5 mb-2"></div>
+      <input id="grammarSearchInput" type="search" placeholder="Tìm chủ điểm ngữ pháp, công thức hoặc ví dụ…"
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+        class="w-full rounded-xl border border-[#cfc8b9] bg-white px-3 py-2 text-sm mb-3" aria-label="Tìm ngữ pháp" />
+
+      <div id="grammarList" class="overflow-y-auto pr-1 space-y-2"></div>
+
+      <p class="text-[11px] text-[#8a8478] mt-3">
+        Toàn bộ ngữ pháp theo khung tham chiếu châu Âu CEFR (chuẩn quốc tế), từ A1 đến C1.
+        Mục có nhãn “Có trong 10.000 câu” là cấu trúc xuất hiện trong bài luyện của app;
+        các mục còn lại là phần mở rộng để học tiếp. Chạm 🔊 để nghe câu ví dụ.
       </p>
     </div>
   </div>
@@ -834,6 +866,512 @@
       }[c]));
     }
 
+
+    // ===== Ngữ pháp theo khung CEFR quốc tế (A1-C1) =====
+    // inApp: cấu trúc có xuất hiện trong 10.000 câu luyện tập.
+    const GRAMMAR = [
+      {
+            "level": "A1",
+            "title": "Động từ to be (am / is / are / was / were)",
+            "formula": "S + am/is/are + danh từ/tính từ/V-ing; quá khứ: was/were",
+            "usage": "Diễn tả trạng thái, nghề nghiệp, vị trí và là trợ động từ cho thì tiếp diễn, bị động.",
+            "exampleEn": "I am checking the flight schedule currently.",
+            "exampleVi": "Tôi đang kiểm tra lịch trình chuyến bay hiện tại.",
+            "note": "I đi với am; he/she/it đi với is; you/we/they đi với are. Không nói “I is”.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Đại từ nhân xưng & tính từ sở hữu",
+            "formula": "I/you/he/she/it/we/they; my/your/his/her/its/our/their + danh từ",
+            "usage": "Đại từ làm chủ ngữ; tính từ sở hữu đứng trước danh từ để chỉ sự sở hữu.",
+            "exampleEn": "My sister likes to write down new vocabulary tomorrow.",
+            "exampleVi": "Em gái tôi thích ghi chú những từ vựng mới ngày mai.",
+            "note": "Tính từ sở hữu luôn cần danh từ phía sau: my book, không nói “my is book”.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Mạo từ a / an / the",
+            "formula": "a/an + danh từ số ít chưa xác định; the + danh từ đã xác định",
+            "usage": "Dùng a/an khi nhắc lần đầu hoặc nói chung; the khi cả người nói và người nghe đều biết vật nào. An đứng trước âm nguyên âm.",
+            "exampleEn": "I would like to book a single room for three nights.",
+            "exampleVi": "Tôi muốn đặt một phòng đơn cho ba đêm.",
+            "note": "Không dùng a/an với danh từ số nhiều hoặc không đếm được: không nói “a water”.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Danh từ số nhiều",
+            "formula": "danh từ + -s/-es; bất quy tắc: child→children, man→men, tooth→teeth",
+            "usage": "Thêm -s cho hầu hết danh từ; -es sau s, x, ch, sh; phụ âm + y đổi thành -ies (city→cities).",
+            "exampleEn": "She books cheap flight tickets on Saturday.",
+            "exampleVi": "Cô ấy đặt vé máy bay giá rẻ vào thứ Bảy.",
+            "note": "Một số danh từ không đổi: sheep, fish; một số không đếm được: information, advice.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Hiện tại đơn (Present Simple)",
+            "formula": "S + V(s/es); phủ định: don't/doesn't + V; hỏi: Do/Does + S + V?",
+            "usage": "Diễn tả thói quen, lịch trình, sự thật hiển nhiên. He/she/it thêm -s/-es vào động từ.",
+            "exampleEn": "She cooks dinner at home every week.",
+            "exampleVi": "Cô ấy nấu bữa tối tại nhà hằng tuần.",
+            "note": "Sau does/doesn't, động từ trở về nguyên thể: Does she cook…? (không phải cooks).",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Trạng từ tần suất",
+            "formula": "always > usually > often > sometimes > rarely > never; every day/week…",
+            "usage": "Chỉ mức độ thường xuyên. Trạng từ tần suất đứng trước động từ thường, sau động từ to be.",
+            "exampleEn": "My friend calls to check on family often.",
+            "exampleVi": "Bạn của tôi gọi điện hỏi thăm gia đình thường xuyên.",
+            "note": "Every day (hai từ) là trạng từ; everyday (một từ) là tính từ: everyday life.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Giới từ thời gian & nơi chốn (at / in / on)",
+            "formula": "at + giờ/địa điểm cụ thể; in + tháng/năm/buổi/nơi rộng; on + ngày/thứ/bề mặt",
+            "usage": "At the airport, at nine; in the morning, in December; on Saturday, on the balcony.",
+            "exampleEn": "They will check in at the airport tomorrow morning.",
+            "exampleVi": "Họ sẽ làm thủ tục tại sân bay sáng mai.",
+            "note": "Ngoại lệ cố định: at night, at the weekend (Anh-Anh), in free time, on weekends.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "can / could: khả năng & đề nghị lịch sự",
+            "formula": "S + can/could + V nguyên thể",
+            "usage": "Can chỉ khả năng ở hiện tại; could là quá khứ của can hoặc dùng để nhờ vả lịch sự.",
+            "exampleEn": "Could you show me your passport please?",
+            "exampleVi": "Bạn có thể cho tôi xem hộ chiếu của bạn được không?",
+            "note": "Sau can/could không dùng to: can swim, không nói “can to swim”.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Câu hỏi Wh- (What, Where, When, Who, Why, How)",
+            "formula": "Wh- + trợ động từ + S + V?; How far/much/many/old…?",
+            "usage": "Hỏi thông tin cụ thể. How far hỏi khoảng cách, how much hỏi giá/lượng không đếm được, how many hỏi số lượng đếm được.",
+            "exampleEn": "How far is the nearest train station from here?",
+            "exampleVi": "Nhà ga gần nhất cách đây bao xa?",
+            "note": "Câu hỏi Wh- với to be: Where is the station? — không thêm do/does.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "There is / There are",
+            "formula": "There is + danh từ số ít/không đếm được; There are + danh từ số nhiều",
+            "usage": "Giới thiệu sự tồn tại của người/vật ở một nơi.",
+            "exampleEn": "There is a hotel near the beach.",
+            "exampleVi": "Có một khách sạn gần bãi biển.",
+            "note": "Phủ định: There isn't/aren't…; câu hỏi: Is/Are there…?",
+            "inApp": false
+      },
+      {
+            "level": "A1",
+            "title": "Tính từ & trạng từ cơ bản",
+            "formula": "tính từ + danh từ; động từ + trạng từ (-ly)",
+            "usage": "Tính từ bổ nghĩa cho danh từ (clean water); trạng từ bổ nghĩa cho động từ (cleaned neatly).",
+            "exampleEn": "My sister cleaned the bedroom neatly this morning.",
+            "exampleVi": "Em gái tôi đã dọn dẹp phòng ngủ gọn gàng sáng nay.",
+            "note": "Good là tính từ, well là trạng từ: a good book; she cooks well. Sau to be dùng tính từ: I am tired.",
+            "inApp": true
+      },
+      {
+            "level": "A1",
+            "title": "Sở hữu: 's và of",
+            "formula": "người + 's + vật; vật + of + người/vật; a cup of coffee",
+            "usage": "Dùng 's chủ yếu cho người và động vật; of cho vật và cụm đo lường.",
+            "exampleEn": "I usually drink a cup of coffee in the morning.",
+            "exampleVi": "Tôi thường uống một tách cà phê vào buổi sáng.",
+            "note": "Phân biệt its (của nó) và it's (it is).",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Quá khứ đơn (Past Simple)",
+            "formula": "S + V-ed/V2; phủ định: didn't + V; hỏi: Did + S + V?",
+            "usage": "Diễn tả hành động đã kết thúc tại thời điểm xác định trong quá khứ: yesterday, last week, two days ago.",
+            "exampleEn": "My sister bought fresh vegetables yesterday.",
+            "exampleVi": "Em gái tôi đã mua rau củ tươi hôm qua.",
+            "note": "Động từ bất quy tắc phải học thuộc: buy→bought, go→went, write→wrote, send→sent, pay→paid.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Quá khứ tiếp diễn (Past Continuous)",
+            "formula": "S + was/were + V-ing (+ when/while + quá khứ đơn)",
+            "usage": "Diễn tả hành động đang diễn ra tại một thời điểm trong quá khứ, thường bị hành động khác cắt ngang.",
+            "exampleEn": "I was cooking dinner when my friend called.",
+            "exampleVi": "Tôi đang nấu bữa tối thì bạn tôi gọi điện.",
+            "note": "While + quá khứ tiếp diễn; when + quá khứ đơn (hoặc tiếp diễn đều được tùy nghĩa).",
+            "inApp": false
+      },
+      {
+            "level": "A2",
+            "title": "Hiện tại tiếp diễn (Present Continuous)",
+            "formula": "S + am/is/are + V-ing; dấu hiệu: now, right now, currently, at the moment",
+            "usage": "Diễn tả hành động đang xảy ra lúc nói hoặc kế hoạch gần đã sắp xếp.",
+            "exampleEn": "We are drinking a cup of coffee currently.",
+            "exampleVi": "Chúng tôi đang uống một ly cà phê hiện tại.",
+            "note": "Động từ trạng thái (know, like, want, need) thường không dùng tiếp diễn.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Tương lai: will & be going to",
+            "formula": "S + will + V; S + am/is/are going to + V",
+            "usage": "Will dùng cho quyết định tức thời, lời hứa, dự đoán; be going to dùng cho kế hoạch đã định và dự đoán có căn cứ.",
+            "exampleEn": "He will order food online tonight.",
+            "exampleVi": "Anh ấy sẽ đặt món ăn trực tuyến tối nay.",
+            "note": "Phân biệt going to + V (tương lai) với going to + nơi chốn (đang đi tới): going to the supermarket.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "So sánh hơn & so sánh nhất",
+            "formula": "tính từ ngắn + -er/-est; tính từ dài: more/most + tính từ; the + -est/most",
+            "usage": "So sánh hai đối tượng dùng -er/more…than; so sánh nhất trong nhóm dùng the -est/most.",
+            "exampleEn": "How far is the nearest train station from here?",
+            "exampleVi": "Nhà ga gần nhất cách đây bao xa?",
+            "note": "Bất quy tắc: good→better→best, bad→worse→worst, far→farther/further→farthest/furthest.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Đếm được, không đếm được: some/any/much/many/enough",
+            "formula": "some (khẳng định), any (phủ định/câu hỏi), much + không đếm được, many + đếm được, enough + danh từ",
+            "usage": "Chỉ lượng. Enough đứng trước danh từ nhưng sau tính từ: enough water; big enough.",
+            "exampleEn": "My sister plans to drink enough clean water next week.",
+            "exampleVi": "Em gái tôi dự định uống đủ nước sạch tuần tới.",
+            "note": "Lời mời/đề nghị dùng some: Would you like some coffee?",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "should / must / have to / need to",
+            "formula": "S + should/must/have to/need to + V nguyên thể",
+            "usage": "Should là lời khuyên; must/have to là sự bắt buộc; need to là nhu cầu cần làm.",
+            "exampleEn": "My friend should update the latest software next week.",
+            "exampleVi": "Bạn của tôi nên cập nhật phần mềm mới nhất tuần tới.",
+            "note": "Mustn't = cấm; don't have to = không cần thiết. Hai nghĩa hoàn toàn khác nhau.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Động từ + to V (want, need, plan, learn, like…)",
+            "formula": "S + want/need/plan/learn/like/would like + to + V",
+            "usage": "Nhiều động từ đi kèm động từ nguyên thể có to để chỉ mục đích hoặc dự định.",
+            "exampleEn": "My colleague likes to learn to cook a new dish next week.",
+            "exampleVi": "Đồng nghiệp của tôi thích học nấu một món ăn mới tuần tới.",
+            "note": "Would like to V là cách nói muốn lịch sự; like + V-ing cũng đúng với nghĩa sở thích.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Cụm động từ (Phrasal Verbs)",
+            "formula": "động từ + tiểu từ: back up, check in, look for, write down, go to bed",
+            "usage": "Nghĩa của cụm thường khác nghĩa từng từ. Cần học cả cụm kèm tân ngữ và giới từ đi kèm.",
+            "exampleEn": "My colleague has to back up important data.",
+            "exampleVi": "Đồng nghiệp của tôi phải sao lưu dữ liệu quan trọng.",
+            "note": "Check in (làm thủ tục) khác check on (hỏi thăm) và check (kiểm tra).",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Liên từ cơ bản: and, but, or, because, so",
+            "formula": "mệnh đề + and/but/or/because/so + mệnh đề",
+            "usage": "Nối các ý: bổ sung (and), tương phản (but), lựa chọn (or), nguyên nhân (because), kết quả (so).",
+            "exampleEn": "Today is sunny and very cool.",
+            "exampleVi": "Hôm nay trời nắng đẹp và rất mát mẻ.",
+            "note": "Due to + danh từ/cụm danh từ chỉ nguyên nhân: delayed due to bad weather.",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Đại từ tân ngữ & đại từ sở hữu",
+            "formula": "me/you/him/her/it/us/them; mine/yours/his/hers/ours/theirs",
+            "usage": "Đại từ tân ngữ đứng sau động từ/giới từ; đại từ sở hữu đứng một mình, không cần danh từ.",
+            "exampleEn": "Could you show me your passport please?",
+            "exampleVi": "Bạn có thể cho tôi xem hộ chiếu của bạn được không?",
+            "note": "This book is mine (không nói “mine book”); my book is new (tính từ sở hữu + danh từ).",
+            "inApp": true
+      },
+      {
+            "level": "A2",
+            "title": "Câu mệnh lệnh & Let's",
+            "formula": "V nguyên thể + …; Don't + V; Let's + V; Please + V",
+            "usage": "Ra lệnh, hướng dẫn, đề nghị cùng làm. Chủ ngữ you thường được lược bỏ.",
+            "exampleEn": "Let's practice pronunciation every evening.",
+            "exampleVi": "Chúng ta hãy luyện phát âm mỗi buổi tối nhé.",
+            "note": "Thêm please để lịch sự hơn; mệnh lệnh phủ định bắt đầu bằng Don't.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Hiện tại hoàn thành (Present Perfect)",
+            "formula": "S + have/has + V3; for/since/ever/never/just/already/yet",
+            "usage": "Diễn tả kinh nghiệm, hành động vừa xảy ra, hoặc bắt đầu trong quá khứ còn liên quan đến hiện tại.",
+            "exampleEn": "I have just booked a hotel near the beach.",
+            "exampleVi": "Tôi vừa đặt một khách sạn gần bãi biển.",
+            "note": "For + khoảng thời gian (for two days); since + mốc thời gian (since Monday).",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Hiện tại hoàn thành vs Quá khứ đơn",
+            "formula": "have/has + V3 (không mốc quá khứ) vs V2 + yesterday/last week/ago",
+            "usage": "Quá khứ đơn gắn với thời điểm đã kết thúc; hiện tại hoàn thành nhấn mạnh kết quả/kinh nghiệm tới hiện tại.",
+            "exampleEn": "I have visited the beach twice. / I visited the beach last week.",
+            "exampleVi": "Tôi đã đến bãi biển hai lần. / Tôi đã đến bãi biển tuần trước.",
+            "note": "Không dùng hiện tại hoàn thành với yesterday, last night, two days ago.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Câu điều kiện loại 1",
+            "formula": "If + hiện tại đơn, S + will/can/may + V",
+            "usage": "Diễn tả điều kiện có thể xảy ra ở hiện tại/tương lai và kết quả của nó.",
+            "exampleEn": "If it rains tomorrow, we will stay at home.",
+            "exampleVi": "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.",
+            "note": "Mệnh đề If không dùng will: If it rains… (không nói “if it will rain” trong điều kiện thường).",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Câu điều kiện loại 2",
+            "formula": "If + quá khứ đơn, S + would/could/might + V",
+            "usage": "Diễn tả tình huống giả định, không có thật ở hiện tại hoặc ít khả năng xảy ra.",
+            "exampleEn": "If I had more free time, I would practice English every day.",
+            "exampleVi": "Nếu tôi có nhiều thời gian rảnh hơn, tôi sẽ luyện tiếng Anh mỗi ngày.",
+            "note": "Với to be trong điều kiện loại 2 thường dùng were cho mọi ngôi: If I were you…",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Câu bị động hiện tại & quá khứ",
+            "formula": "S + am/is/are/was/were + V3 (+ by + tác nhân)",
+            "usage": "Nhấn mạnh đối tượng chịu tác động khi tác nhân không rõ, không quan trọng hoặc hiển nhiên.",
+            "exampleEn": "Our flight was delayed due to bad weather.",
+            "exampleVi": "Chuyến bay của chúng tôi bị hoãn vì thời tiết xấu.",
+            "note": "Chỉ động từ có tân ngữ mới chuyển sang bị động được.",
+            "inApp": true
+      },
+      {
+            "level": "B1",
+            "title": "Mệnh đề quan hệ (who, which, that, where)",
+            "formula": "danh từ + who/which/that/where + mệnh đề",
+            "usage": "Bổ sung thông tin xác định cho danh từ: who cho người, which cho vật, where cho nơi chốn.",
+            "exampleEn": "The friend who called me yesterday lives near the park.",
+            "exampleVi": "Người bạn đã gọi cho tôi hôm qua sống gần công viên.",
+            "note": "Có thể lược bỏ who/which/that khi nó làm tân ngữ: the book (that) I bought.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "used to / be used to / get used to",
+            "formula": "used to + V; be/get used to + V-ing/danh từ",
+            "usage": "Used to chỉ thói quen quá khứ đã chấm dứt; be used to chỉ đã quen với việc gì.",
+            "exampleEn": "I used to jog in the park every morning.",
+            "exampleVi": "Trước đây tôi thường chạy bộ trong công viên mỗi buổi sáng.",
+            "note": "Phân biệt used to V (đã từng) với be used to V-ing (quen với).",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Câu tường thuật cơ bản (Reported Speech)",
+            "formula": "S + said (that)… / told + người + (that)…; lùi thì",
+            "usage": "Thuật lại lời nói: hiện tại→quá khứ, will→would, can→could; đổi đại từ và trạng từ thời gian.",
+            "exampleEn": "She said that she was busy that day.",
+            "exampleVi": "Cô ấy nói rằng hôm đó cô ấy bận.",
+            "note": "Say không có tân ngữ người trực tiếp; tell bắt buộc có: tell me, tell him.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Động từ khuyết thiếu suy đoán",
+            "formula": "may/might/could + V (có thể); must + V (chắc chắn); can't + V (không thể nào)",
+            "usage": "Suy đoán về hiện tại dựa trên bằng chứng, mức độ chắc chắn tăng dần: might < may < must.",
+            "exampleEn": "The flight might be delayed because of the weather.",
+            "exampleVi": "Chuyến bay có thể bị hoãn vì thời tiết.",
+            "note": "Must ở đây là suy đoán chắc chắn, khác must bắt buộc.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "V-ing hay to V?",
+            "formula": "enjoy/avoid/finish/mind + V-ing; decide/hope/promise + to V",
+            "usage": "Một số động từ đi với V-ing, một số đi với to V; remember/stop/try đổi nghĩa theo dạng đi kèm.",
+            "exampleEn": "We finished preparing the presentation this morning.",
+            "exampleVi": "Chúng tôi đã chuẩn bị xong bài thuyết trình sáng nay.",
+            "note": "Stop to V = dừng lại để làm việc khác; stop V-ing = ngừng hẳn việc đang làm.",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Câu hỏi đuôi (Question Tags)",
+            "formula": "mệnh đề khẳng định, trợ động từ phủ định + đại từ? và ngược lại",
+            "usage": "Xác nhận thông tin hoặc tìm sự đồng tình ở cuối câu.",
+            "exampleEn": "You practice English every day, don't you?",
+            "exampleVi": "Bạn luyện tiếng Anh mỗi ngày, đúng không?",
+            "note": "Câu bắt đầu bằng Let's dùng đuôi shall we?; mệnh lệnh dùng will you?",
+            "inApp": false
+      },
+      {
+            "level": "B1",
+            "title": "Quá khứ hoàn thành (Past Perfect)",
+            "formula": "S + had + V3 (before/after + quá khứ đơn)",
+            "usage": "Diễn tả hành động xảy ra trước một hành động khác trong quá khứ.",
+            "exampleEn": "The flight had left before we arrived at the airport.",
+            "exampleVi": "Chuyến bay đã cất cánh trước khi chúng tôi đến sân bay.",
+            "note": "Chỉ dùng khi cần làm rõ thứ tự hai sự việc quá khứ.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Câu điều kiện loại 3",
+            "formula": "If + had + V3, S + would/could/might have + V3",
+            "usage": "Giả định trái với quá khứ và kết quả không có thật của nó, thường để tiếc nuối hoặc phê bình.",
+            "exampleEn": "If we had left earlier, we would not have missed the flight.",
+            "exampleVi": "Nếu chúng ta đi sớm hơn, chúng ta đã không lỡ chuyến bay.",
+            "note": "Dạng rút gọn nói: would've, could've, should've + V3.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "wish / if only",
+            "formula": "wish + quá khứ đơn (hiện tại); wish + had + V3 (quá khứ); wish + would + V (mong thay đổi)",
+            "usage": "Diễn tả mong ước trái với thực tế hoặc điều khó chịu muốn thay đổi.",
+            "exampleEn": "I wish I had more free time to practice English.",
+            "exampleVi": "Tôi ước mình có nhiều thời gian rảnh hơn để luyện tiếng Anh.",
+            "note": "Wish + would không dùng khi chủ ngữ hai mệnh đề giống nhau.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Động từ khuyết thiếu hoàn thành",
+            "formula": "should/could/might/must + have + V3",
+            "usage": "Should have: lẽ ra nên làm; could have: đã có thể; must have: chắc hẳn đã; might have: có lẽ đã.",
+            "exampleEn": "You should have checked the flight schedule earlier.",
+            "exampleVi": "Bạn lẽ ra nên kiểm tra lịch trình chuyến bay sớm hơn.",
+            "note": "Shouldn't have + V3 dùng để phê bình việc đã làm.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Bị động nâng cao",
+            "formula": "be + being/have been/will be/modal + be + V3; have something done",
+            "usage": "Bị động ở mọi thì và với động từ khuyết thiếu; have something done chỉ việc nhờ người khác làm.",
+            "exampleEn": "The report will be sent before the end of the day.",
+            "exampleVi": "Báo cáo sẽ được gửi trước cuối ngày.",
+            "note": "I had my phone repaired = tôi đã cho sửa điện thoại (người khác sửa).",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Tường thuật nâng cao",
+            "formula": "ask + if/whether/Wh-; tell/ask + người + to V; suggest/admit/deny + V-ing",
+            "usage": "Thuật lại câu hỏi, mệnh lệnh và dùng động từ tường thuật chuyên biệt.",
+            "exampleEn": "She asked me if I had booked the tickets.",
+            "exampleVi": "Cô ấy hỏi tôi đã đặt vé chưa.",
+            "note": "Câu hỏi tường thuật không đảo trợ động từ và không dùng dấu hỏi.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Mệnh đề quan hệ không xác định & rút gọn",
+            "formula": ", who/which + mệnh đề, ; rút gọn: V-ing (chủ động), V3 (bị động)",
+            "usage": "Thêm thông tin phụ, ngăn cách bằng dấu phẩy; rút gọn khi mệnh đề quan hệ có dạng be + V-ing/V3 hoặc chủ động đơn giản.",
+            "exampleEn": "My colleague, who works online, sends messages to friends every day.",
+            "exampleVi": "Đồng nghiệp của tôi, người làm việc trực tuyến, gửi tin nhắn cho bạn bè mỗi ngày.",
+            "note": "Không dùng that trong mệnh đề quan hệ không xác định.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Đảo ngữ cơ bản (Inversion)",
+            "formula": "Never/Rarely/Hardly/Not only + trợ động từ + S + V",
+            "usage": "Đưa trạng từ phủ định/hạn chế lên đầu câu để nhấn mạnh, văn phong trang trọng.",
+            "exampleEn": "Never have I seen such a beautiful beach.",
+            "exampleVi": "Chưa bao giờ tôi thấy một bãi biển đẹp như vậy.",
+            "note": "Sau hardly/scarcely thường dùng when; sau no sooner dùng than.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Câu chẻ (Cleft Sentences)",
+            "formula": "It is/was + thành phần nhấn mạnh + that/who…; What + mệnh đề + is/was…",
+            "usage": "Nhấn mạnh một thành phần cụ thể của câu.",
+            "exampleEn": "It was my sister who booked the cheap flight tickets.",
+            "exampleVi": "Chính em gái tôi là người đã đặt vé máy bay giá rẻ.",
+            "note": "Câu chẻ What thường nhấn mạnh hành động hoặc sự vật: What I need is more practice.",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Giả định (Subjunctive)",
+            "formula": "suggest/recommend/insist/demand that + S + V nguyên thể; It's important that…",
+            "usage": "Dùng trong văn phong trang trọng sau động từ/tính từ chỉ yêu cầu, đề nghị, sự cần thiết.",
+            "exampleEn": "I suggest that he practice pronunciation every evening.",
+            "exampleVi": "Tôi đề nghị anh ấy luyện phát âm mỗi buổi tối.",
+            "note": "Động từ giữ nguyên thể kể cả với he/she/it: that he practice (không thêm -s).",
+            "inApp": false
+      },
+      {
+            "level": "B2",
+            "title": "Cụm phân từ (Participle Clauses)",
+            "formula": "V-ing… (chủ động); V3… (bị động); Having + V3… (trước)",
+            "usage": "Rút gọn mệnh đề trạng ngữ khi hai mệnh đề cùng chủ ngữ, làm câu gọn và trang trọng hơn.",
+            "exampleEn": "Walking in the park, she listened to relaxing music.",
+            "exampleVi": "Đi bộ trong công viên, cô ấy nghe nhạc thư giãn.",
+            "note": "Chủ ngữ của cụm phân từ phải trùng với chủ ngữ mệnh đề chính, tránh lỗi dangling participle.",
+            "inApp": false
+      },
+      {
+            "level": "C1",
+            "title": "Câu điều kiện hỗn hợp (Mixed Conditionals)",
+            "formula": "If + had + V3, would + V (quá khứ→hiện tại); If + quá khứ đơn, would have + V3 (hiện tại→quá khứ)",
+            "usage": "Kết hợp điều kiện và kết quả thuộc hai thời điểm khác nhau.",
+            "exampleEn": "If I had practiced more, I would speak English confidently now.",
+            "exampleVi": "Nếu trước đây tôi luyện tập nhiều hơn, bây giờ tôi đã nói tiếng Anh tự tin.",
+            "note": "Xác định rõ điều kiện thuộc quá khứ hay hiện tại để chọn đúng dạng động từ.",
+            "inApp": false
+      },
+      {
+            "level": "C1",
+            "title": "Đảo ngữ & nhấn mạnh nâng cao",
+            "formula": "Had/Were/Should + S + V (thay If); Only when/after… + đảo ngữ",
+            "usage": "Dạng trang trọng của câu điều kiện và cấu trúc nhấn mạnh với only.",
+            "exampleEn": "Had we known about the delay, we would have left later.",
+            "exampleVi": "Nếu biết chuyến bay bị hoãn, chúng ta đã đi muộn hơn.",
+            "note": "Only when/after + mệnh đề ở đầu câu bắt buộc đảo ngữ ở mệnh đề chính.",
+            "inApp": false
+      },
+      {
+            "level": "C1",
+            "title": "Danh hóa & văn phong trang trọng (Nominalisation)",
+            "formula": "động từ/tính từ → danh từ: decide→decision, important→importance",
+            "usage": "Biến hành động thành khái niệm trừu tượng, thường gặp trong văn viết học thuật và công việc.",
+            "exampleEn": "The decision to update the software was important for data safety.",
+            "exampleVi": "Quyết định cập nhật phần mềm rất quan trọng cho an toàn dữ liệu.",
+            "note": "Lạm dụng danh hóa làm câu nặng nề; văn nói thường ưu tiên động từ.",
+            "inApp": false
+      },
+      {
+            "level": "C1",
+            "title": "Tỉnh lược, thay thế & từ nối diễn ngôn",
+            "formula": "so/neither + trợ động từ + S; however, nevertheless, furthermore, in contrast",
+            "usage": "Tránh lặp lại thông tin và liên kết ý mạch lạc trong nói/viết nâng cao.",
+            "exampleEn": "She practices every day, and so do I. However, weekends are harder.",
+            "exampleVi": "Cô ấy luyện tập mỗi ngày, và tôi cũng vậy. Tuy nhiên, cuối tuần thì khó hơn.",
+            "note": "However/nevertheless đứng đầu câu thường theo sau bởi dấu phẩy.",
+            "inApp": false
+      }
+];
+
     const STORAGE_KEY = 'tram_luyen_viet_v1';
 
     const state = {
@@ -1250,6 +1788,10 @@
         if (e.key === 'Escape') closeVocab();
         return;
       }
+      if (!elGrammarModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeGrammar();
+        return;
+      }
       if (e.target === elJumpInput) return;
 
       if (e.key === 'Enter') {
@@ -1493,6 +2035,114 @@
       if (heading) heading.scrollIntoView({ block: 'start' });
     });
     elVocabList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-speak]');
+      if (btn) speakText(btn.getAttribute('data-speak'));
+    });
+
+
+    // ===== Giao diện Ngữ pháp CEFR =====
+    const elGrammarModal = document.getElementById('grammarModal');
+    const elGrammarLevels = document.getElementById('grammarLevels');
+    const elGrammarSearch = document.getElementById('grammarSearchInput');
+    const elGrammarList = document.getElementById('grammarList');
+    const elGrammarSummary = document.getElementById('grammarSummary');
+    let grammarLevel = 'ALL';
+    const GRAMMAR_LEVELS = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    const GRAMMAR_LEVEL_LABELS = {
+      ALL: 'Tất cả', A1: 'A1 · Cơ bản', A2: 'A2 · Sơ cấp',
+      B1: 'B1 · Trung cấp', B2: 'B2 · Trung cao cấp', C1: 'C1 · Cao cấp'
+    };
+
+    function renderGrammarLevels() {
+      elGrammarLevels.innerHTML = GRAMMAR_LEVELS.map(level => {
+        const count = level === 'ALL' ? GRAMMAR.length
+          : GRAMMAR.filter(g => g.level === level).length;
+        const active = grammarLevel === level;
+        return `<button type="button" data-level="${level}"
+          class="px-3 py-1.5 rounded-full border text-xs font-semibold transition ${active
+            ? 'bg-[#1f2023] text-white border-[#1f2023]'
+            : 'bg-white/70 text-[#433f37] border-[#d6cfc2] hover:bg-[#ece7dc]'}">${GRAMMAR_LEVEL_LABELS[level]} (${count})</button>`;
+      }).join('');
+    }
+
+    function grammarCardHtml(g) {
+      const badge = g.inApp
+        ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#dcfce7] text-[#166534]">Có trong 10.000 câu</span>'
+        : '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ece7dc] text-[#6e6a61]">Mở rộng</span>';
+      return `<div class="border border-[#e4ddd0] rounded-xl bg-white/70 px-3.5 py-3">
+        <div class="flex items-start gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#1f2023] text-white">${g.level}</span>
+              <span class="font-semibold text-[#1e2022]">${escapeHtml(g.title)}</span>
+              ${badge}
+            </div>
+            <p class="text-sm font-medium text-[#433f37] bg-[#f4f1ea] border border-[#e4ddd0] rounded-lg px-2.5 py-1.5 mt-2">${escapeHtml(g.formula)}</p>
+            <p class="text-sm text-[#4d4940] mt-2">${escapeHtml(g.usage)}</p>
+            <p class="text-sm italic text-[#1e2022] mt-2">${escapeHtml(g.exampleEn)}</p>
+            <p class="text-xs text-[#6e6a61]">${escapeHtml(g.exampleVi)}</p>
+            <p class="text-xs text-[#8a8478] mt-2">⚠️ ${escapeHtml(g.note)}</p>
+          </div>
+          <button type="button" data-speak="${escapeHtml(g.exampleEn)}" title="Nghe câu ví dụ"
+            class="shrink-0 w-9 h-9 rounded-full border border-[#d6cfc2] bg-[#f4f1ea] hover:bg-[#e7e1d4] flex items-center justify-center transition"
+            aria-label="Nghe câu ví dụ">🔊</button>
+        </div>
+      </div>`;
+    }
+
+    function renderGrammar() {
+      renderGrammarLevels();
+      const query = stripDiacritics(elGrammarSearch.value.trim());
+      const entries = GRAMMAR.filter(g =>
+        (grammarLevel === 'ALL' || g.level === grammarLevel) &&
+        (!query || stripDiacritics(
+          `${g.level} ${g.title} ${g.formula} ${g.usage} ${g.exampleEn} ${g.exampleVi}`
+        ).includes(query)));
+      const inAppCount = GRAMMAR.filter(g => g.inApp).length;
+      elGrammarSummary.textContent =
+        `${GRAMMAR.length} chủ điểm ngữ pháp A1–C1 theo CEFR · ${inAppCount} chủ điểm có trong 10.000 câu` +
+        (grammarLevel !== 'ALL' || query ? ` · đang lọc còn ${entries.length}` : '');
+      let html = '';
+      let currentLevel = '';
+      for (const g of entries) {
+        if (g.level !== currentLevel) {
+          currentLevel = g.level;
+          const count = entries.filter(e => e.level === currentLevel).length;
+          html += `<h3 class="sticky top-0 bg-[#faf8f3] py-1.5 text-sm font-bold text-[#433f37]">${GRAMMAR_LEVEL_LABELS[currentLevel]} <span class="text-[11px] font-medium text-[#8a8478]">(${count} chủ điểm)</span></h3>`;
+        }
+        html += grammarCardHtml(g);
+      }
+      elGrammarList.innerHTML = html ||
+        '<p class="text-sm text-[#6e6a61] text-center py-8">Không tìm thấy chủ điểm nào khớp. Thử từ khóa khác nhé.</p>';
+      elGrammarList.scrollTop = 0;
+    }
+
+    function openGrammar() {
+      elGrammarSearch.value = '';
+      renderGrammar();
+      elGrammarModal.classList.remove('hidden');
+      elGrammarModal.classList.add('flex');
+    }
+
+    function closeGrammar() {
+      elGrammarModal.classList.add('hidden');
+      elGrammarModal.classList.remove('flex');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    document.getElementById('btnGrammar').addEventListener('click', openGrammar);
+    document.getElementById('btnCloseGrammar').addEventListener('click', closeGrammar);
+    elGrammarModal.addEventListener('click', (e) => {
+      if (e.target === elGrammarModal) closeGrammar();
+    });
+    elGrammarLevels.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-level]');
+      if (!btn) return;
+      grammarLevel = btn.getAttribute('data-level');
+      renderGrammar();
+    });
+    elGrammarSearch.addEventListener('input', renderGrammar);
+    elGrammarList.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-speak]');
       if (btn) speakText(btn.getAttribute('data-speak'));
     });
