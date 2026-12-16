@@ -5,7 +5,8 @@ theo từng từ, kiểm tra đúng/sai, nghe phát âm, ôn lại "câu hay sai
 dõi chuỗi ngày học (streak). Mục **📚 Từ vựng theo chủ đề** tổng hợp
 toàn bộ 297 từ và các cụm từ hay gặp trong 10.000 câu theo 8 chủ đề,
 kèm nghĩa tiếng Việt, số lần xuất hiện, câu ví dụ, tìm kiếm và nghe
-phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Tiến độ lưu
+phát âm từng từ (bản Markdown: [VOCABULARY.md](VOCABULARY.md)). Chủ đề
+từ vựng luôn đồng bộ với chủ đề luyện tập: đổi ở một nơi, nơi kia đổi theo. Tiến độ lưu
 ngay trên thiết bị bằng `localStorage`, không cần tài khoản, không gửi dữ liệu đi đâu.
 
 Đây là một **PWA** (Progressive Web App): cài lên màn hình chính iPhone như

@@ -328,7 +328,8 @@
 
       <p class="text-[11px] text-[#8a8478] mt-3">
         Toàn bộ từ được tổng hợp tự động từ 10.000 câu luyện tập, kèm nghĩa, số lần xuất hiện,
-        câu ví dụ và nút nghe phát âm. Chạm 🔊 để nghe từng từ.
+        câu ví dụ và nút nghe phát âm. Chạm 🔊 để nghe từng từ. Đổi chủ đề ở đây
+        cũng đổi luôn chủ đề luyện tập, và ngược lại.
       </p>
     </div>
   </div>
@@ -1504,7 +1505,19 @@
     elVocabModal.addEventListener('click', (e) => {
       if (e.target === elVocabModal) closeVocab();
     });
-    elVocabTopic.addEventListener('change', renderVocabulary);
+    // Đổi chủ đề trong hộp thoại Từ vựng cũng đổi luôn chủ đề luyện tập,
+    // để hai nơi luôn đồng bộ và mở lại vẫn giữ đúng chủ đề đã chọn.
+    elVocabTopic.addEventListener('change', () => {
+      renderVocabulary();
+      if (elVocabTopic.value !== state.topic) {
+        state.topic = elVocabTopic.value;
+        state.wrongMode = false;
+        elSelectTopic.value = state.topic;
+        rebuildPool(false);
+        loadCurrentSentence();
+        saveStorage();
+      }
+    });
     elVocabSort.addEventListener('change', renderVocabulary);
     elVocabSearch.addEventListener('input', renderVocabulary);
     elVocabList.addEventListener('click', (e) => {
